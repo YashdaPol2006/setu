@@ -10,6 +10,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { useMemo } from 'react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from 'recharts'
 import { useChapter, useLevels, useProgress } from '../../api/queries'
+import { GAP_INFO, diagnose, groupByGap } from '../../lib/diagnosis'
 import { Button, Card, FlameIcon, Mascot, Screen, StarIcon, StatPill } from '../../components'
 import { useCountUp } from '../../hooks/useCountUp'
 import { cn } from '../../lib/cn'
@@ -43,6 +44,20 @@ function ReadingLevel({ levels, pct }: { levels?: Record<string, number>; pct: n
         </p>
       )}
     </div>
+  )
+}
+
+/** One-line verdict: how many words are an English problem vs a physics problem. */
+function GapSummary({ terms }: { terms: { subject_score: number; english_score: number }[] }) {
+  const g = groupByGap(terms)
+  const e = g.english.length
+  const p = g.physics.length
+  return (
+    <p className="text-base text-muted">
+      {e === 0 && p === 0
+        ? 'SETU keeps two scores for every word: the physics idea and the English words. Keep answering to see where the gap is.'
+        : `You know the physics but English is the gap for ${e} word${e === 1 ? '' : 's'}${p ? `; the physics needs revision for ${p}` : ''}. Sentences with English-gap words start easier and get harder as you improve.`}
+    </p>
   )
 }
 
@@ -250,6 +265,28 @@ export function ProgressScreen() {
             </ResponsiveContainer>
           </div>
         </Card>
+      </motion.section>
+
+      <motion.section {...fade(0.28)} className="mt-8" data-testid="gap-section">
+        <h2 className="mb-1 text-xl font-extrabold">Physics or English?</h2>
+        <GapSummary terms={data.terms} />
+        <ul className="mt-3 flex flex-col gap-2">
+          {data.terms.map((tp) => {
+            const g = chapter?.glossary.find((x) => x.id === tp.term_id)
+            const gap = diagnose(tp.subject_score, tp.english_score)
+            return (
+              <li key={tp.term_id} className="flex items-center justify-between gap-2 rounded-xl border-2 border-line bg-surface px-3 py-2">
+                <span className="min-w-0">
+                  <span className="block truncate text-base font-bold">{(g && (g[lang] || g.en)) || tp.term_id}</span>
+                  <span className="block text-sm text-muted">{g?.en}</span>
+                </span>
+                <span className={`shrink-0 rounded-full border-2 px-2 py-0.5 text-right text-sm font-bold ${GAP_INFO[gap].chip}`}>
+                  {GAP_INFO[gap].label[lang]}
+                </span>
+              </li>
+            )
+          })}
+        </ul>
       </motion.section>
 
       <motion.section {...fade(0.35)} className="mt-8 pb-4">

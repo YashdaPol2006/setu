@@ -78,12 +78,12 @@
                 "force"
               ],
               "levels": {
-                "1": "वस्तूला दिलेल्या धक्क्याला किंवा ओढीला बल म्हणतात.",
-                "2": "वस्तूला दिलेल्या धक्क्याला (push) किंवा ओढीला (pull) बल (force) म्हणतात.",
-                "3": "एखाद्या object वरील push किंवा pull ला force म्हणतात.",
-                "4": "A force (बल) is a push (धक्का) or a pull (ओढ) on an object.",
-                "5": "A force is a push or a pull on an object.",
-                "6": "A force is a push or a pull acting on an object."
+                "1": "एखाद्या वस्तूवर दिलेला धक्का किंवा ओढ म्हणजे बल.",
+                "2": "एखाद्या वस्तूवर दिलेला धक्का (push) किंवा ओढ (pull) म्हणजे बल (force).",
+                "3": "एखाद्या object वर दिलेला push किंवा pull म्हणजे force.",
+                "4": "A force (बल) is a push (धक्का) or a pull (ओढ) on an object (वस्तू).",
+                "5": "A force is a push or a pull.",
+                "6": "A force is a push or a pull on an object."
               },
               "glosses": {
                 "force": "बल"
@@ -96,12 +96,30 @@
                 "force"
               ],
               "levels": {
-                "1": "बल वस्तूची चाल किंवा तिच्या गतीची दिशा बदलू शकते.",
-                "2": "बल (force) वस्तूची चाल (speed) किंवा गतीची दिशा (direction) बदलू शकते.",
-                "3": "Force एखाद्या body ची speed किंवा direction बदलू शकतो.",
-                "4": "A force (बल) can change the speed (चाल) or direction (दिशा) of a body.",
-                "5": "A force can change how fast a body moves or which way it moves.",
-                "6": "A force can change the speed or the direction of motion of a body."
+                "1": "आपण बल पाहू शकत नाही, पण ते वस्तूवर काय परिणाम करते ते पाहू शकतो.",
+                "2": "आपण बल (force) पाहू शकत नाही, पण ते वस्तूवर (object) काय परिणाम (effect) करते ते पाहू शकतो.",
+                "3": "आपण force पाहू शकत नाही, पण object वर त्याचा effect नक्की दिसतो.",
+                "4": "We cannot see a force (बल), but we can see its effect (परिणाम) on an object.",
+                "5": "We cannot see a force, but we can see what it does.",
+                "6": "We cannot see a force, but we can see what it does to an object."
+              },
+              "glosses": {
+                "force": "बल"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l1p1s3",
+              "terms": [
+                "force"
+              ],
+              "levels": {
+                "1": "बल एखादी गती सुरू किंवा बंद करू शकते, वस्तूची चाल बदलू शकते, किंवा तिची दिशा बदलू शकते.",
+                "2": "बल (force) एखादी गती (motion) सुरू किंवा बंद करू शकते, वस्तूची चाल (speed) बदलू शकते, किंवा तिची दिशा (direction) बदलू शकते.",
+                "3": "Force एखादी motion start किंवा stop करू शकते, speed बदलू शकते, किंवा direction बदलू शकते.",
+                "4": "A force (बल) can start or stop motion (गती), change speed (चाल), or change direction (दिशा).",
+                "5": "A force can start or stop a moving thing, make it faster or slower, or turn it.",
+                "6": "A force can start or stop motion, change the speed of an object, or change its direction."
               },
               "glosses": {
                 "force": "बल"
@@ -114,33 +132,33 @@
               "id": "l1p1q1",
               "type": "subject",
               "lang": "mr",
-              "text": "Force म्हणजे काय?",
+              "text": "Bat ने चेंडू मारल्यावर काय बदलू शकते?",
               "options": [
-                "फक्त push",
-                "Push किंवा pull",
-                "फक्त motion"
+                "फक्त चेंडूचा रंग",
+                "चेंडूची speed आणि direction",
+                "चेंडूचे mass"
               ],
               "answer_index": 1,
               "terms": [
                 "force"
               ],
-              "explanation": "Force म्हणजे object वर लागणारा push किंवा pull."
+              "explanation": "Force एखाद्या वस्तूची speed आणि direction बदलू शकते, रंग किंवा mass नाही."
             },
             {
               "id": "l1p1q2",
               "type": "english",
               "lang": "en",
-              "text": "What can a force change?",
+              "text": "Which of these is NOT an effect of a force?",
               "options": [
-                "Only the colour of a body",
-                "The speed or direction of a body",
-                "Nothing at all"
+                "Starting a motion",
+                "Changing the direction of motion",
+                "Changing the colour of an object"
               ],
-              "answer_index": 1,
+              "answer_index": 2,
               "terms": [
                 "force"
               ],
-              "explanation": "A force can change the speed or the direction of a body."
+              "explanation": "A force changes motion (start, stop, speed, direction). It does not change colour."
             }
           ]
         },
@@ -150,37 +168,55 @@
             {
               "id": "l1p2s1",
               "terms": [
-                "inertia"
+                "force"
               ],
               "levels": {
-                "1": "विराम अवस्थेत किंवा एकसमान गतीत होणाऱ्या बदलाला विरोध करण्याच्या वस्तूच्या प्रवृत्तीला जडत्व म्हणतात.",
-                "2": "विराम (rest) अवस्थेत किंवा एकसमान गतीत (uniform motion) होणाऱ्या बदलाला विरोध करण्याच्या वस्तूच्या प्रवृत्तीला जडत्व (inertia) म्हणतात.",
-                "3": "Body च्या rest किंवा uniform motion च्या state मधील बदलाला विरोध करण्याच्या tendency ला inertia म्हणतात.",
-                "4": "Inertia (जडत्व) is the tendency of a body to resist (विरोध करणे) a change in its state of rest or uniform motion.",
-                "5": "Inertia means a body does not want to change whether it is still or moving steadily.",
-                "6": "Inertia is the tendency of a body to resist a change in its state of rest or of uniform motion."
+                "1": "काही बले तेव्हाच लागतात जेव्हा दोन वस्तू एकमेकांना स्पर्श करतात; त्यांना संपर्क बले म्हणतात.",
+                "2": "काही बले (forces) तेव्हाच लागतात जेव्हा दोन वस्तू एकमेकांना स्पर्श (touch) करतात; त्यांना संपर्क बले (contact forces) म्हणतात.",
+                "3": "काही forces तेव्हाच लागतात जेव्हा दोन objects touch करतात; त्यांना contact forces म्हणतात.",
+                "4": "Some forces (बल) act only when two objects touch (स्पर्श); they are called contact forces (संपर्क बल).",
+                "5": "Some forces work only when two things touch. These are contact forces.",
+                "6": "Some forces act only when two objects touch each other; these are called contact forces."
               },
               "glosses": {
-                "inertia": "जडत्व"
+                "force": "बल"
               },
               "audio": {}
             },
             {
               "id": "l1p2s2",
               "terms": [
-                "inertia",
+                "force"
+              ],
+              "levels": {
+                "1": "खोका ढकलणे किंवा फुटबॉलला लाथ मारणे ही संपर्क बलाची उदाहरणे आहेत.",
+                "2": "खोका ढकलणे (pushing a box) किंवा फुटबॉलला लाथ मारणे (kicking) ही संपर्क बलाची (contact force) उदाहरणे (examples) आहेत.",
+                "3": "Box ला push करणे किंवा football ला kick करणे ही contact force ची examples आहेत.",
+                "4": "Pushing (ढकलणे) a box or kicking (लाथ मारणे) a football are examples of contact forces (संपर्क बल).",
+                "5": "Pushing a box and kicking a ball are contact forces.",
+                "6": "Pushing a box or kicking a football are examples of contact forces."
+              },
+              "glosses": {
+                "force": "बल"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l1p2s3",
+              "terms": [
+                "force",
                 "mass"
               ],
               "levels": {
-                "1": "वस्तूचे वस्तुमान जितके जास्त, तितके तिचे जडत्व जास्त असते.",
-                "2": "वस्तूचे वस्तुमान (mass) जितके जास्त, तितके तिचे जडत्व (inertia) जास्त असते.",
-                "3": "Body चा mass जितका जास्त, तितकी तिची inertia जास्त.",
-                "4": "The greater the mass (वस्तुमान) of a body, the greater is its inertia (जडत्व).",
-                "5": "A body with more mass has more inertia.",
-                "6": "The greater the mass of a body, the greater is its inertia."
+                "1": "गुरुत्वाकर्षण बल स्पर्श न करता लागते: पृथ्वी वस्तुमान असलेल्या प्रत्येक वस्तूला ओढते.",
+                "2": "गुरुत्वाकर्षण बल (gravity force) स्पर्श न करता लागते: पृथ्वी (Earth) वस्तुमान (mass) असलेल्या प्रत्येक वस्तूला ओढते (pulls).",
+                "3": "Gravity हे एक force आहे जे touch न करता लागते: Earth mass असलेल्या प्रत्येक object ला pull करते.",
+                "4": "Gravity is a force (बल) that acts without touching: the Earth pulls (ओढते) every object that has mass (वस्तुमान).",
+                "5": "Gravity is a force that works without touching. The Earth pulls everything that has mass.",
+                "6": "Gravity is a force that acts without touching: the Earth pulls every object that has mass."
               },
               "glosses": {
-                "inertia": "जडत्व",
+                "force": "बल",
                 "mass": "वस्तुमान"
               },
               "audio": {}
@@ -191,34 +227,221 @@
               "id": "l1p2q1",
               "type": "subject",
               "lang": "mr",
-              "text": "कोणत्या वस्तूची inertia सर्वात जास्त असेल?",
+              "text": "यापैकी कोणते force touch न करता लागते?",
               "options": [
-                "क्रिकेटचा ball",
-                "Truck",
-                "पीस (feather)"
+                "Gravity (गुरुत्वाकर्षण)",
+                "Box ला push करणे",
+                "Football ला kick करणे"
               ],
-              "answer_index": 1,
+              "answer_index": 0,
               "terms": [
-                "inertia",
-                "mass"
+                "force"
               ],
-              "explanation": "Truck चे mass सर्वात जास्त आहे, म्हणून त्याची inertia ही सर्वात जास्त आहे."
+              "explanation": "Gravity दुरूनच ओढते; push आणि kick ही contact forces आहेत."
             },
             {
               "id": "l1p2q2",
               "type": "english",
               "lang": "en",
-              "text": "Inertia is the tendency of a body to ___ a change in its state.",
+              "text": "A contact force acts only when two objects ___.",
               "options": [
-                "resist",
-                "speed up",
-                "ignore"
+                "are far apart",
+                "touch each other",
+                "are moving fast"
+              ],
+              "answer_index": 1,
+              "terms": [
+                "force"
+              ],
+              "explanation": "Contact forces need the objects to touch."
+            }
+          ]
+        },
+        {
+          "id": "l1p3",
+          "sentences": [
+            {
+              "id": "l1p3s1",
+              "terms": [
+                "force"
+              ],
+              "levels": {
+                "1": "ॲरिस्टॉटलच्या मते, एखादा पदार्थ तोपर्यंतच हलत राहतो जोपर्यंत एखादे बल त्याला ढकलत राहते.",
+                "2": "ॲरिस्टॉटलच्या (Aristotle) मते, एखादा पदार्थ (body) तोपर्यंतच हलत राहतो जोपर्यंत एखादे बल (force) त्याला ढकलत (push) राहते.",
+                "3": "Aristotle च्या मते, एखादी body तोपर्यंतच move करते जोपर्यंत force तिला push करत राहतो.",
+                "4": "Aristotle (ॲरिस्टॉटल) believed a body (पदार्थ) moves only while a force (बल) keeps pushing it.",
+                "5": "Aristotle thought a thing moves only while a force keeps pushing it.",
+                "6": "Aristotle believed that a body keeps moving only as long as a force keeps pushing it."
+              },
+              "glosses": {
+                "force": "बल"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l1p3s2",
+              "terms": [
+                "friction"
+              ],
+              "levels": {
+                "1": "रोजच्या जीवनात, घरंगळणारा चेंडू हळू होऊन थांबतो कारण त्यावर घर्षण लागते.",
+                "2": "रोजच्या जीवनात, घरंगळणारा (rolling) चेंडू हळू होऊन थांबतो कारण त्यावर घर्षण (friction) लागते.",
+                "3": "Daily life मध्ये rolling ball slow होऊन थांबतो कारण त्यावर friction लागते.",
+                "4": "In daily life, a rolling (घरंगळणारा) ball slows down and stops because friction (घर्षण) acts on it.",
+                "5": "A rolling ball stops because of friction.",
+                "6": "In daily life, a rolling ball slows down and stops because friction acts on it."
+              },
+              "glosses": {
+                "friction": "घर्षण"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l1p3s3",
+              "terms": [
+                "friction",
+                "force"
+              ],
+              "levels": {
+                "1": "घर्षण नसते, तर हलणारा चेंडू कोणत्याही बलाशिवाय हलतच राहिला असता.",
+                "2": "घर्षण (friction) नसते, तर हलणारा चेंडू कोणत्याही बलाशिवाय (force) हलतच राहिला असता.",
+                "3": "Friction नसते, तर moving ball कोणत्याही force शिवाय move करतच राहिला असता.",
+                "4": "If there were no friction (घर्षण), a moving ball would keep moving without any force (बल).",
+                "5": "With no friction, a moving ball would keep moving without any force.",
+                "6": "If there were no friction, a moving ball would keep moving without any force."
+              },
+              "glosses": {
+                "friction": "घर्षण",
+                "force": "बल"
+              },
+              "audio": {}
+            }
+          ],
+          "questions": [
+            {
+              "id": "l1p3q1",
+              "type": "subject",
+              "lang": "mr",
+              "text": "घरंगळणारा चेंडू शेवटी का थांबतो?",
+              "options": [
+                "Friction (घर्षण) मुळे",
+                "चेंडू थकतो म्हणून",
+                "चेंडूचा रंग बदलल्यामुळे"
               ],
               "answer_index": 0,
               "terms": [
-                "inertia"
+                "friction"
               ],
-              "explanation": "Inertia means a body resists any change in its state of rest or motion."
+              "explanation": "Friction गतीला विरोध करते, म्हणून चेंडू हळू होऊन थांबतो."
+            },
+            {
+              "id": "l1p3q2",
+              "type": "english",
+              "lang": "en",
+              "text": "According to Aristotle, a body keeps moving only when ___.",
+              "options": [
+                "a force keeps acting on it",
+                "it is very light",
+                "it has no mass"
+              ],
+              "answer_index": 0,
+              "terms": [
+                "force"
+              ],
+              "explanation": "Aristotle thought a force was always needed to keep a body moving."
+            }
+          ]
+        },
+        {
+          "id": "l1p4",
+          "sentences": [
+            {
+              "id": "l1p4s1",
+              "terms": [
+                "force"
+              ],
+              "levels": {
+                "1": "बऱ्याचदा एखाद्या वस्तूवर एकाच वेळी एकापेक्षा जास्त बले लागतात.",
+                "2": "बऱ्याचदा एखाद्या वस्तूवर (object) एकाच वेळी एकापेक्षा जास्त बल (force) लागतात.",
+                "3": "बऱ्याचदा एखाद्या object वर एकाच time ला एकापेक्षा जास्त force लागतात.",
+                "4": "Often more than one force (बल) acts on an object (वस्तू) at the same time.",
+                "5": "Many times, more than one force acts on a thing at once.",
+                "6": "Often more than one force acts on an object at the same time."
+              },
+              "glosses": {
+                "force": "बल"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l1p4s2",
+              "terms": [
+                "force"
+              ],
+              "levels": {
+                "1": "रस्सीखेचमध्ये, दोन्ही संघांनी समान बलाने ओढले, तर दोर हलत नाही: बले संतुलित आहेत.",
+                "2": "रस्सीखेचमध्ये (tug of war), दोन्ही संघांनी समान (equal) बलाने (force) ओढले, तर दोर हलत नाही: बले संतुलित (balanced) आहेत.",
+                "3": "Tug of war मध्ये, दोन्ही teams नी equal force ने pull केले, तर rope हलत नाही: forces balanced आहेत.",
+                "4": "In a tug of war (रस्सीखेच), if both teams pull with equal force (बल), the rope does not move: the forces are balanced (संतुलित).",
+                "5": "In a tug of war, if both teams pull with the same force, the rope stays still. The forces are balanced.",
+                "6": "In a tug of war, if both teams pull with equal force, the rope does not move: the forces are balanced."
+              },
+              "glosses": {
+                "force": "बल"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l1p4s3",
+              "terms": [
+                "net_force"
+              ],
+              "levels": {
+                "1": "एका संघाने जास्त जोरात ओढले, तर परिणामी बल तयार होते आणि दोर त्या संघाकडे सरकतो.",
+                "2": "एका संघाने जास्त जोरात (harder) ओढले, तर परिणामी बल (net force) तयार होते आणि दोर त्या संघाकडे (towards) सरकतो.",
+                "3": "एका team ने जास्त जोरात pull केले, तर net force तयार होते आणि rope त्या team कडे move होतो.",
+                "4": "If one team pulls harder (जास्त जोरात), there is a net force (परिणामी बल), and the rope moves towards (कडे) that team.",
+                "5": "If one team pulls harder, there is a net force, and the rope moves to that team.",
+                "6": "If one team pulls harder, there is a net force, and the rope moves towards that team."
+              },
+              "glosses": {
+                "net_force": "परिणामी बल"
+              },
+              "audio": {}
+            }
+          ],
+          "questions": [
+            {
+              "id": "l1p4q1",
+              "type": "subject",
+              "lang": "mr",
+              "text": "रस्सीखेचमध्ये दोन्ही teams समान force ने ओढतात. दोराचे काय होईल?",
+              "options": [
+                "दोर हलणार नाही",
+                "दोर तुटेल",
+                "दोर वेगाने एका बाजूला जाईल"
+              ],
+              "answer_index": 0,
+              "terms": [
+                "force"
+              ],
+              "explanation": "समान आणि विरुद्ध forces balanced असतात, net force शून्य, म्हणून दोर हलत नाही."
+            },
+            {
+              "id": "l1p4q2",
+              "type": "english",
+              "lang": "en",
+              "text": "When one team pulls harder, the rope moves because there is a ___.",
+              "options": [
+                "net force",
+                "balanced force",
+                "zero force"
+              ],
+              "answer_index": 0,
+              "terms": [
+                "net_force"
+              ],
+              "explanation": "Unequal pulls leave a net force, which moves the rope."
             }
           ]
         }
@@ -227,10 +450,10 @@
     {
       "id": "l2",
       "title": {
-        "en": "Newton's first law",
-        "hi": "न्यूटन का प्रथम नियम",
-        "mr": "न्यूटनचा पहिला नियम",
-        "as": "নিউটনৰ প্ৰথম সূত্ৰ"
+        "en": "Inertia and Newton's first law",
+        "hi": "जड़त्व और न्यूटन का प्रथम नियम",
+        "mr": "जडत्व आणि न्यूटनचा पहिला नियम",
+        "as": "জড়তা আৰু নিউটনৰ প্ৰথম সূত্ৰ"
       },
       "paragraphs": [
         {
@@ -238,37 +461,47 @@
           "sentences": [
             {
               "id": "l2p1s1",
-              "terms": [
-                "force"
-              ],
+              "terms": [],
               "levels": {
-                "1": "बाह्य असंतुलित बल कार्य करत नाही तोपर्यंत वस्तू विराम अवस्थेत किंवा एकसमान गतीत राहते.",
-                "2": "बाह्य असंतुलित बल (net external force) कार्य करत नाही तोपर्यंत वस्तू विराम (rest) अवस्थेत किंवा एकसमान गतीत (uniform motion) राहते.",
-                "3": "Net external force लागत नाही तोपर्यंत body rest मध्ये किंवा uniform motion मध्येच राहते.",
-                "4": "A body remains at rest (विराम) or in uniform motion (एकसमान गती) unless a net external force (बाह्य असंतुलित बल) acts on it.",
-                "5": "A body keeps still or keeps moving steadily until an outside force acts on it.",
-                "6": "A body remains at rest or in uniform motion unless a net external force acts on it."
+                "1": "गॅलिलिओने गुळगुळीत उतारांवर चेंडू घरंगळवले आणि त्यांची चाल कशी बदलते ते पाहिले.",
+                "2": "गॅलिलिओने (Galileo) गुळगुळीत उतारांवर (smooth slopes) चेंडू घरंगळवले आणि त्यांची चाल (speed) कशी बदलते ते पाहिले.",
+                "3": "Galileo ने smooth slopes वर balls roll केले आणि त्यांची speed कशी बदलते ते पाहिले.",
+                "4": "Galileo (गॅलिलिओ) rolled balls on smooth slopes (गुळगुळीत उतार) and watched their speed (चाल) change.",
+                "5": "Galileo rolled balls on smooth slopes and watched their speed.",
+                "6": "Galileo rolled balls on smooth slopes and watched how their speed changed."
               },
-              "glosses": {
-                "force": "बल"
-              },
+              "glosses": {},
               "audio": {}
             },
             {
               "id": "l2p1s2",
+              "terms": [],
+              "levels": {
+                "1": "उतारावरून खाली घरंगळणारा चेंडू वेगवान होतो, आणि चढावर वर जाणारा चेंडू हळू होतो.",
+                "2": "उतारावरून खाली (down a slope) घरंगळणारा चेंडू वेगवान (speeds up) होतो, आणि चढावर वर (up) जाणारा चेंडू हळू (slows down) होतो.",
+                "3": "Slope वरून down roll होणारा ball speed up करतो, आणि up जाणारा ball slow down होतो.",
+                "4": "A ball rolling down a slope speeds up (वेगवान होतो); a ball rolling up slows down (हळू होतो).",
+                "5": "Down a slope a ball gets faster. Up a slope it gets slower.",
+                "6": "A ball rolling down a slope speeds up, and a ball rolling up a slope slows down."
+              },
+              "glosses": {},
+              "audio": {}
+            },
+            {
+              "id": "l2p1s3",
               "terms": [
-                "inertia"
+                "friction"
               ],
               "levels": {
-                "1": "म्हणूनच न्यूटनच्या पहिल्या नियमाला जडत्वाचा नियम असेही म्हणतात.",
-                "2": "म्हणूनच न्यूटनच्या पहिल्या नियमाला (first law) जडत्वाचा (inertia) नियम असेही म्हणतात.",
-                "3": "म्हणून Newton च्या first law ला law of inertia असेही म्हणतात.",
-                "4": "This is why Newton's first law (पहिला नियम) is also called the law of inertia (जडत्वाचा नियम).",
-                "5": "So the first law is also called the law of inertia.",
-                "6": "This is why Newton's first law is also called the law of inertia."
+                "1": "गुळगुळीत सपाट पृष्ठभागावर चेंडू खूप दूरपर्यंत घरंगळत राहिला, कारण घर्षण खूप कमी होते.",
+                "2": "गुळगुळीत सपाट पृष्ठभागावर (smooth flat surface) चेंडू खूप दूरपर्यंत घरंगळत राहिला, कारण घर्षण (friction) खूप कमी होते.",
+                "3": "Smooth flat surface वर ball खूप दूरपर्यंत roll करत राहिला, कारण friction खूप कमी होते.",
+                "4": "On a smooth flat surface (गुळगुळीत सपाट पृष्ठभाग) the ball rolled far, because friction (घर्षण) was very small.",
+                "5": "On a smooth flat floor the ball rolled far, because there was little friction.",
+                "6": "On a smooth flat surface the ball kept rolling for a long distance, because friction was very small."
               },
               "glosses": {
-                "inertia": "जडत्व"
+                "friction": "घर्षण"
               },
               "audio": {}
             }
@@ -278,33 +511,218 @@
               "id": "l2p1q1",
               "type": "subject",
               "lang": "mr",
-              "text": "चालती bus अचानक थांबल्यावर passengers पुढे का झुकतात?",
+              "text": "गुळगुळीत सपाट पृष्ठभागावर चेंडू खूप दूर का घरंगळत राहिला?",
               "options": [
-                "Inertia of motion मुळे",
-                "Gravity मुळे",
-                "Friction मुळे"
+                "Friction खूप कमी होते",
+                "चेंडू खूप जड होता",
+                "Slope खूप तीव्र होता"
               ],
               "answer_index": 0,
               "terms": [
-                "inertia"
+                "friction"
               ],
-              "explanation": "Passengers चे शरीर motion मध्ये राहू पाहते; हीच inertia of motion आहे."
+              "explanation": "कमी friction म्हणजे गतीला कमी विरोध, म्हणून चेंडू दूर गेला."
             },
             {
               "id": "l2p1q2",
               "type": "english",
               "lang": "en",
-              "text": "Newton's first law is also called the law of ___.",
+              "text": "A ball rolling down a slope ___.",
               "options": [
-                "gravity",
+                "slows down",
+                "speeds up",
+                "stops at once"
+              ],
+              "answer_index": 1,
+              "terms": [
+                "friction"
+              ],
+              "explanation": "Going down a slope, the ball gets faster."
+            }
+          ]
+        },
+        {
+          "id": "l2p2",
+          "sentences": [
+            {
+              "id": "l2p2s1",
+              "terms": [],
+              "levels": {
+                "1": "प्रत्येक वस्तू विराम अवस्थेत राहण्याचा, किंवा त्याच चालीने सरळ रेषेत हलत राहण्याचा प्रयत्न करते.",
+                "2": "प्रत्येक वस्तू विराम (rest) अवस्थेत राहण्याचा, किंवा त्याच चालीने (same speed) सरळ रेषेत (straight line) हलत राहण्याचा प्रयत्न करते.",
+                "3": "प्रत्येक object rest मध्ये राहण्याचा, किंवा same speed ने straight line मध्ये move करत राहण्याचा प्रयत्न करतो.",
+                "4": "Every object tends to stay at rest (विराम) or keep moving in a straight line (सरळ रेषा) at the same speed (चाल).",
+                "5": "Things like to stay still, or keep moving straight at the same speed.",
+                "6": "Every object tends to stay at rest, or to keep moving in a straight line at the same speed."
+              },
+              "glosses": {},
+              "audio": {}
+            },
+            {
+              "id": "l2p2s2",
+              "terms": [
+                "inertia"
+              ],
+              "levels": {
+                "1": "वस्तूच्या या गुणधर्माला जडत्व म्हणतात.",
+                "2": "वस्तूच्या या गुणधर्माला (property) जडत्व (inertia) म्हणतात.",
+                "3": "Object च्या या property ला inertia म्हणतात.",
+                "4": "This property (गुणधर्म) of an object is called inertia (जडत्व).",
+                "5": "This is called inertia.",
+                "6": "This property of an object is called inertia."
+              },
+              "glosses": {
+                "inertia": "जडत्व"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l2p2s3",
+              "terms": [
                 "inertia",
-                "momentum"
+                "mass"
+              ],
+              "levels": {
+                "1": "ज्या वस्तूचे वस्तुमान जास्त, तिचे जडत्वही जास्त, म्हणून तिला हलवणे किंवा थांबवणे कठीण असते.",
+                "2": "ज्या वस्तूचे वस्तुमान (mass) जास्त, तिचे जडत्वही (inertia) जास्त, म्हणून तिला हलवणे (start) किंवा थांबवणे (stop) कठीण असते.",
+                "3": "ज्या object चे mass जास्त, तिची inertia पण जास्त, म्हणून तिला start किंवा stop करणे कठीण असते.",
+                "4": "An object with more mass (वस्तुमान) has more inertia (जडत्व), so it is harder to start or stop (थांबवणे).",
+                "5": "Things with more mass have more inertia. They are harder to start or stop.",
+                "6": "An object with more mass has more inertia, so it is harder to start or stop."
+              },
+              "glosses": {
+                "inertia": "जडत्व",
+                "mass": "वस्तुमान"
+              },
+              "audio": {}
+            }
+          ],
+          "questions": [
+            {
+              "id": "l2p2q1",
+              "type": "subject",
+              "lang": "mr",
+              "text": "एकाच speed ने चालणाऱ्या यापैकी कोणाला थांबवणे सर्वात कठीण?",
+              "options": [
+                "सायकल",
+                "Truck",
+                "Football"
+              ],
+              "answer_index": 1,
+              "terms": [
+                "inertia",
+                "mass"
+              ],
+              "explanation": "Truck चे mass सर्वात जास्त, म्हणून त्याची inertia पण सर्वात जास्त."
+            },
+            {
+              "id": "l2p2q2",
+              "type": "english",
+              "lang": "en",
+              "text": "The tendency of an object to stay at rest or keep moving is called ___.",
+              "options": [
+                "friction",
+                "inertia",
+                "gravity"
               ],
               "answer_index": 1,
               "terms": [
                 "inertia"
               ],
-              "explanation": "The first law describes inertia, so it is called the law of inertia."
+              "explanation": "This tendency is inertia."
+            }
+          ]
+        },
+        {
+          "id": "l2p3",
+          "sentences": [
+            {
+              "id": "l2p3s1",
+              "terms": [
+                "net_force"
+              ],
+              "levels": {
+                "1": "न्यूटनचा पहिला नियम सांगतो की एखादा पदार्थ विराम अवस्थेत किंवा एकसमान गतीत तोपर्यंत राहतो जोपर्यंत त्यावर बाहेरून परिणामी बल लागत नाही.",
+                "2": "न्यूटनचा पहिला नियम (first law) सांगतो की एखादा पदार्थ विराम (rest) अवस्थेत किंवा एकसमान गतीत (uniform motion) तोपर्यंत राहतो जोपर्यंत त्यावर बाहेरून परिणामी बल (net force) लागत नाही.",
+                "3": "Newton चा first law सांगतो की body rest मध्ये किंवा uniform motion मध्ये तोपर्यंत राहते जोपर्यंत बाहेरून net force लागत नाही.",
+                "4": "Newton's first law (पहिला नियम): a body stays at rest (विराम) or in uniform motion (एकसमान गती) unless a net force (परिणामी बल) from outside acts on it.",
+                "5": "A thing stays still or keeps moving the same way until a net force from outside acts on it.",
+                "6": "Newton's first law states that a body stays at rest or in uniform motion unless a net force from outside acts on it."
+              },
+              "glosses": {
+                "net_force": "परिणामी बल"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l2p3s2",
+              "terms": [
+                "inertia"
+              ],
+              "levels": {
+                "1": "बस अचानक थांबली की प्रवासी पुढे झुकतात, कारण त्यांचे शरीर हलत राहण्याचा प्रयत्न करते — हेच जडत्व.",
+                "2": "बस अचानक (suddenly) थांबली की प्रवासी (passengers) पुढे (forward) झुकतात, कारण त्यांचे शरीर हलत राहण्याचा प्रयत्न करते — हेच जडत्व (inertia).",
+                "3": "Bus suddenly थांबली की passengers forward झुकतात, कारण त्यांची body move करत राहण्याचा प्रयत्न करते — हीच inertia.",
+                "4": "When a bus stops suddenly (अचानक), passengers (प्रवासी) fall forward (पुढे) because of inertia (जडत्व): their bodies tend to keep moving.",
+                "5": "When a bus stops fast, people fall forward because of inertia.",
+                "6": "When a bus stops suddenly, passengers fall forward because of inertia: their bodies tend to keep moving."
+              },
+              "glosses": {
+                "inertia": "जडत्व"
+              },
+              "audio": {}
+            },
+            {
+              "id": "l2p3s3",
+              "terms": [
+                "net_force"
+              ],
+              "levels": {
+                "1": "एखाद्या पदार्थाची विराम किंवा गतीची अवस्था बदलण्यासाठी त्यावर परिणामी बल लागणे आवश्यक आहे.",
+                "2": "एखाद्या पदार्थाची विराम (rest) किंवा गतीची (motion) अवस्था (state) बदलण्यासाठी त्यावर परिणामी बल (net force) लागणे आवश्यक आहे.",
+                "3": "एखाद्या body ची rest किंवा motion ची state बदलण्यासाठी त्यावर net force लागणे आवश्यक आहे.",
+                "4": "To change the state (अवस्था) of rest or motion of a body, a net force (परिणामी बल) must act on it.",
+                "5": "To start, stop or turn a thing, a net force must act on it.",
+                "6": "To change the state of rest or motion of a body, a net force must act on it."
+              },
+              "glosses": {
+                "net_force": "परिणामी बल"
+              },
+              "audio": {}
+            }
+          ],
+          "questions": [
+            {
+              "id": "l2p3q1",
+              "type": "subject",
+              "lang": "mr",
+              "text": "Bus अचानक थांबल्यावर प्रवासी पुढे का झुकतात?",
+              "options": [
+                "Inertia (जडत्व) मुळे",
+                "Friction वाढल्यामुळे",
+                "Bus हलकी असल्यामुळे"
+              ],
+              "answer_index": 0,
+              "terms": [
+                "inertia"
+              ],
+              "explanation": "शरीर हलत राहण्याचा प्रयत्न करते (inertia of motion), म्हणून पुढे झुकते."
+            },
+            {
+              "id": "l2p3q2",
+              "type": "english",
+              "lang": "en",
+              "text": "By Newton's first law, a body changes its state of motion only when ___ acts on it.",
+              "options": [
+                "a net external force",
+                "its own weight",
+                "no force"
+              ],
+              "answer_index": 0,
+              "terms": [
+                "net_force"
+              ],
+              "explanation": "Only a net external force can change the state of rest or motion."
             }
           ]
         }

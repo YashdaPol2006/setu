@@ -11,6 +11,7 @@ import { Button, Card, LoadingDots, Mascot, ProgressBar } from '../../components
 import { useCountUp } from '../../hooks/useCountUp'
 import { cn } from '../../lib/cn'
 import { LANGUAGES } from '../../lib/i18n'
+import { groupByGap } from '../../lib/diagnosis'
 
 const NEEDS_HELP = 40
 
@@ -34,6 +35,8 @@ function Stat({ label, value, suffix = '', tone }: { label: string; value: numbe
 
 function StudentRow({ s, glossary, open, onToggle }: { s: DashboardStudent; glossary?: GlossaryTerm[]; open: boolean; onToggle: () => void }) {
   const weakest = [...s.terms].sort((a, b) => a.english_score - b.english_score).slice(0, 3)
+  const gaps = groupByGap(s.terms)
+  const name = (id: string) => glossary?.find((g) => g.id === id)?.en ?? id
   const help = s.independence_pct < NEEDS_HELP
   return (
     <div className={cn('rounded-chunky border-2 bg-surface', help ? 'border-danger' : 'border-line')}>
@@ -50,6 +53,22 @@ function StudentRow({ s, glossary, open, onToggle }: { s: DashboardStudent; glos
           <span className="w-14 text-right font-display text-2xl font-extrabold">{s.independence_pct}%</span>
         </div>
         <ProgressBar value={s.independence_pct / 100} size="sm" color={help ? 'streak' : 'primary'} label={`${s.name} independence`} />
+        {(gaps.english.length > 0 || gaps.physics.length > 0) && (
+          <div className="flex flex-col gap-1 text-sm" data-testid="student-gaps">
+            {gaps.english.length > 0 && (
+              <p>
+                <span className="mr-1 rounded-full bg-streak-soft px-2 py-0.5 font-bold text-streak">English problem</span>
+                {gaps.english.map((t) => name(t.term_id)).join(', ')}
+              </p>
+            )}
+            {gaps.physics.length > 0 && (
+              <p>
+                <span className="mr-1 rounded-full bg-info-soft px-2 py-0.5 font-bold text-info-light">Physics problem</span>
+                {gaps.physics.map((t) => name(t.term_id)).join(', ')}
+              </p>
+            )}
+          </div>
+        )}
         <div className="flex flex-wrap gap-1.5">
           {weakest.map((t) => (
             <span key={t.term_id} className="rounded-full bg-xp-soft px-2 py-0.5 text-sm font-bold text-xp">
@@ -150,6 +169,8 @@ function Dashboard() {
   const students = useMemo(() => [...(data?.students ?? [])].sort((a, b) => a.independence_pct - b.independence_pct), [data])
   const avg = students.length ? Math.round(students.reduce((a, s) => a + s.independence_pct, 0) / students.length) : 0
   const needHelp = students.filter((s) => s.independence_pct < NEEDS_HELP).length
+  const englishGap = students.filter((s) => groupByGap(s.terms).english.length > 0).length
+  const physicsGap = students.filter((s) => groupByGap(s.terms).physics.length > 0).length
 
   /** Class-wide weakest terms (average English score). */
   const weakTerms = useMemo(() => {
@@ -190,6 +211,20 @@ function Dashboard() {
             <Stat label="Students" value={students.length} tone="text-info-light" />
             <Stat label="Avg English" value={avg} suffix="%" tone="text-primary" />
             <Stat label="Need help" value={needHelp} tone="text-danger" />
+          </section>
+
+          <section className="mb-6" data-testid="class-gaps">
+            <h2 className="mb-2 text-xl font-extrabold">Physics problem or English problem?</h2>
+            <div className="grid grid-cols-2 gap-3">
+              <Card className="border-streak bg-streak-soft text-center">
+                <p className="font-display text-3xl font-bold text-streak">{englishGap}</p>
+                <p className="text-sm font-bold">know the physics, stuck on the English</p>
+              </Card>
+              <Card className="border-info bg-info-soft text-center">
+                <p className="font-display text-3xl font-bold text-info-light">{physicsGap}</p>
+                <p className="text-sm font-bold">read the English, need physics revision</p>
+              </Card>
+            </div>
           </section>
 
           <section className="mb-6">

@@ -58,6 +58,9 @@ export function ReaderScreen() {
 
   const shownAt = useRef(Date.now())
   const paraAnswers = useRef<PendingAnswer[]>([])
+  /** Subject-question result for the current paragraph, to tell an English problem from a physics problem. */
+  const subjectCorrect = useRef<Record<string, boolean>>({})
+  const [gapNote, setGapNote] = useState<'english' | 'physics' | null>(null)
 
   const lesson = useMemo(() => chapter?.lessons.find((l) => l.id === lessonId), [chapter, lessonId])
   const steps = useMemo<Step[]>(
@@ -115,6 +118,7 @@ export function ReaderScreen() {
     if (!next) return finishLesson()
     setSelected(null)
     setResult(null)
+    setGapNote(null)
     setStepIndex((i) => i + 1)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -123,6 +127,14 @@ export function ReaderScreen() {
     if (step?.kind !== 'question' || selected === null || result) return
     const correct = selected === step.question.answer_index
     paraAnswers.current.push({ question_id: step.question.id, correct, time_ms: Date.now() - shownAt.current })
+    const pid = step.paragraph.id
+    if (step.question.type === 'subject') {
+      subjectCorrect.current[pid] = correct
+      setGapNote(null)
+    } else {
+      const subj = subjectCorrect.current[pid]
+      setGapNote(subj === true && !correct ? 'english' : subj === false && correct ? 'physics' : null)
+    }
     setResult(correct ? 'correct' : 'wrong')
     setStats((s) => ({
       correct: s.correct + (correct ? 1 : 0),
@@ -254,6 +266,17 @@ export function ReaderScreen() {
           actionLabel={isLastStep ? t('finish', lang) : t('continue', lang)}
           onAction={advance}
         >
+          {gapNote === 'english' && (
+            <div data-testid="english-gap" className="mb-3 rounded-xl border-2 border-streak bg-surface/40 p-3">
+              <p className="font-display text-lg font-bold text-ink">{t('englishGapTitle', lang)}</p>
+              <p className="text-base text-ink">{t('englishGapBody', lang)}</p>
+            </div>
+          )}
+          {gapNote === 'physics' && (
+            <div data-testid="physics-gap" className="mb-3 rounded-xl border-2 border-info bg-surface/40 p-3">
+              <p className="text-base text-ink">{t('physicsGapBody', lang)}</p>
+            </div>
+          )}
           {result === 'wrong' && (
             <p className="mb-1 font-bold">
               {t('correctAnswer', lang)}: {step.question.options[step.question.answer_index]}
