@@ -90,7 +90,7 @@ export function ScanScreen() {
         <div className="flex flex-col items-center gap-5 pt-6 text-center">
           <Mascot pose="happy" size={130} />
           <p className="text-lg font-bold">Take a photo of any English page from your textbook.</p>
-          <p className="text-base text-muted">SETU will show it at your level, sentence by sentence.</p>
+          <p className="text-base text-muted">SETU turns it into all 6 levels, sentence by sentence. Use the dial to pick yours.</p>
           <Button variant="ghost" onClick={() => galleryInput.current?.click()}>
             Choose from gallery
           </Button>

@@ -8,17 +8,17 @@ import type { KeyboardEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { Button, Mascot, Screen, SunBurst } from '../../components'
 import { feedback } from '../../lib/feedback'
+import { t } from '../../lib/i18n'
 import { ROUTES } from '../../routes'
 import { useAppStore } from '../../store/useAppStore'
 
 // The language is not chosen yet on this screen, so these two lines are fixed.
-const TAGLINE = 'From your language to English textbooks'
-const TAGLINE_NATIVE = 'मातृभाषा से English textbook तक'
 
 export function WelcomeScreen() {
   const navigate = useNavigate()
   const draftName = useAppStore((s) => s.draftName)
   const setDraftName = useAppStore((s) => s.setDraftName)
+  const language = useAppStore((s) => s.language)
   const reduceMotion = useReducedMotion()
 
   const canStart = draftName.trim().length > 0
@@ -68,8 +68,9 @@ export function WelcomeScreen() {
         </motion.h1>
 
         <motion.div {...rise(0.4)} className="flex flex-col gap-1">
-          <p className="text-xl font-bold text-ink">{TAGLINE}</p>
-          <p className="text-base text-muted">{TAGLINE_NATIVE}</p>
+          <p className="text-xl font-bold text-ink">{t('tagline', 'en')}</p>
+          <p className="text-base text-muted">{t('tagline', language)}</p>
+          <p data-testid="pitch" className="mx-auto max-w-xs pt-1 text-sm text-muted">{t('pitch', 'en')}</p>
         </motion.div>
 
         <motion.div {...rise(0.55)} className="mt-6 flex w-full flex-col gap-2 text-left">

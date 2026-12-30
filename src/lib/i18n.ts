@@ -49,6 +49,26 @@ const STRINGS = {
   navScan: { hi: 'स्कैन', mr: 'स्कॅन', as: 'স্কেন', en: 'Scan' },
   navProgress: { hi: 'प्रगति', mr: 'प्रगती', as: 'অগ্ৰগতি', en: 'Progress' },
   navProfile: { hi: 'प्रोफ़ाइल', mr: 'प्रोफाइल', as: 'প্ৰফাইল', en: 'Profile' },
+  pitch: {
+    hi: 'SETU हर वाक्य से मदद धीरे-धीरे हटाता है, जब तक आप उसे ख़ुद English में पढ़ और लिख न सकें।',
+    mr: 'SETU प्रत्येक वाक्यातून मदत हळूहळू काढून घेते, जोपर्यंत तुम्ही ते स्वतः English मध्ये वाचू आणि लिहू शकत नाही.',
+    as: 'SETU এটা এটা বাক্যৰ পৰা সহায় আঁতৰাই নিয়ে, যেতিয়ালৈকে আপুনি নিজে English ত পঢ়িব আৰু লিখিব নোৱাৰে।',
+    en: 'SETU removes the help one sentence at a time, until you can read and write it in English yourself.',
+  },
+  tagline: { hi: 'भाषा की मदद, जो धीरे-धीरे हट जाती है', mr: 'भाषेची मदत, जी हळूहळू कमी होत जाते', as: 'ভাষাৰ সহায়, যি লাহে লাহে আঁতৰি যায়', en: 'The language help that fades away' },
+  englishGapTitle: { hi: 'आपको physics आती है 👍', mr: 'तुम्हाला physics येते 👍', as: 'আপুনি physics জানে 👍', en: 'You know the physics 👍' },
+  englishGapBody: {
+    hi: 'यह English की दिक्कत थी, physics की नहीं। इन शब्दों वाले वाक्य अब थोड़े आसान दिखेंगे।',
+    mr: 'ही English ची अडचण होती, physics ची नाही. या शब्दांची वाक्ये आता थोडी सोपी दिसतील.',
+    as: 'এইটো English ৰ অসুবিধা, physics ৰ নহয়। এই শব্দবোৰৰ বাক্য এতিয়া অলপ সহজ হ’ব।',
+    en: 'This was an English problem, not a physics one. Sentences with these words will now be a bit easier.',
+  },
+  physicsGapBody: {
+    hi: 'English ठीक है — physics दोहराइए। वाक्य पर 💡 समझाइए दबाएँ।',
+    mr: 'English ठीक आहे — physics पुन्हा पहा. वाक्यावर 💡 समजावून सांगा दाबा.',
+    as: 'English ঠিক আছে — physics পুনৰ চাওক। বাক্যত 💡 বুজাই দিয়ক টিপক।',
+    en: 'Your English is fine — revise the physics. Tap 💡 Explain on a sentence.',
+  },
 } as const
 
 export type StringKey = keyof typeof STRINGS

@@ -57,7 +57,7 @@ test('demo flow: welcome → language → placement → lesson → complete → 
   // 1. Welcome — students without an account land here automatically
   await page.goto('/')
   await expect(page).toHaveURL(/\/welcome$/)
-  await expect(page.getByText('From your language to English textbooks')).toBeVisible()
+  await expect(page.getByText('The language help that fades away')).toBeVisible()
   const start = page.getByRole('button', { name: 'Start' })
   await expect(start).toBeDisabled()
   await page.getByPlaceholder('Your name').fill('Asha')

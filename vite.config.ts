@@ -11,9 +11,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'mascot.svg', 'icons/*.png', 'sounds/*.wav', 'lottie/*.json'],
       manifest: {
-        name: 'SETU — your bridge to the English textbook',
+        name: 'SETU — the language help that fades away',
         short_name: 'SETU',
-        description: 'Learn Class 11 science from your mother tongue to English.',
+        description: 'SETU removes the help one sentence at a time, until you can read and write it in English yourself.',
         start_url: '/',
         display: 'standalone',
         orientation: 'portrait',
