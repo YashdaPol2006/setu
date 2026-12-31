@@ -232,6 +232,13 @@ def _gen_levels(sentences: list[str], glossary_text: str, lang: str) -> dict[int
 
 _scanned: dict[str, Sentence] = {}
 
+# Everyday physics words that real textbook pages use but our chapter glossary doesn't list.
+# Scan adds them to the glossary lock so the model can't swap terms: "speed" is चाल, while वेग
+# is reserved for velocity (as in our glossary and Lesson 1).
+SCAN_EXTRA_TERMS: dict[str, GlossaryEntry] = {
+    "speed": GlossaryEntry(id="speed", en="speed", hi="चाल", mr="चाल", **{"as": "দ্ৰুতি"}),
+}
+
 
 def scanned_sentence(sentence_id: str) -> Sentence | None:
     """Scanned sentences are not in the chapter; /explain finds them here."""
@@ -246,7 +253,7 @@ def _scan_fallback(lang: str, reason: str) -> ScanOut:
 
 def scan_page(image: bytes, lang: str, mime: str = "image/jpeg") -> ScanOut:
     digest = hashlib.sha256(image).hexdigest()[:16]
-    key = _key("scan", digest, lang)
+    key = _key("scan", "v2", digest, lang)  # v2: speed = चाल; old cached scans used वेग
     if (hit := _cache_get(key)) is not None:
         res = ScanOut(**hit)
         _scanned.update({s.id: s for s in res.sentences})
@@ -266,7 +273,7 @@ def scan_page(image: bytes, lang: str, mime: str = "image/jpeg") -> ScanOut:
         return _scan_fallback(lang, "We could not read this page. Try a sharper photo with the text filling the frame.")
 
     ich = load_chapter(DEFAULT_CHAPTER, lang)
-    glossary = ich.glossary if ich else {}
+    glossary = {**SCAN_EXTRA_TERMS, **(ich.glossary if ich else {})}
     tags = [tag_terms(s, glossary) for s in english]
     used = sorted({t for ts in tags for t in ts})
     glossary_text = "\n".join(f"- {glossary[t].en} -> {glossary[t].native(lang)}" for t in used) or "- (none)"
