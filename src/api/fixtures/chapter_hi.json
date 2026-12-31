@@ -132,17 +132,17 @@
               "id": "l1p1q1",
               "type": "subject",
               "lang": "hi",
-              "text": "Bat से गेंद को मारने पर क्या बदल सकता है?",
+              "text": "Bat से ball को hit करने पर क्या बदल सकता है?",
               "options": [
-                "केवल गेंद का रंग",
-                "गेंद की speed और direction",
-                "गेंद का mass"
+                "केवल ball का colour",
+                "Ball की speed और direction",
+                "Ball का mass"
               ],
               "answer_index": 1,
               "terms": [
                 "force"
               ],
-              "explanation": "Force किसी चीज़ की speed और direction बदल सकता है, रंग या mass नहीं।"
+              "explanation": "Force किसी object की speed और direction बदल सकता है, colour या mass नहीं।"
             },
             {
               "id": "l1p1q2",
@@ -237,7 +237,7 @@
               "terms": [
                 "force"
               ],
-              "explanation": "Gravity दूर से ही खींचता है; push और kick contact forces हैं।"
+              "explanation": "Gravity दूर से ही pull करता है; push और kick contact forces हैं।"
             },
             {
               "id": "l1p2q2",
@@ -322,17 +322,17 @@
               "id": "l1p3q1",
               "type": "subject",
               "lang": "hi",
-              "text": "लुढ़कती गेंद आख़िर में क्यों रुक जाती है?",
+              "text": "Rolling ball आख़िर में क्यों रुक जाती है?",
               "options": [
                 "Friction (घर्षण) के कारण",
-                "गेंद थक जाती है",
-                "गेंद का रंग बदलने से"
+                "Ball थक जाती है",
+                "Ball का colour बदलने से"
               ],
               "answer_index": 0,
               "terms": [
                 "friction"
               ],
-              "explanation": "Friction गति का विरोध करता है, इसलिए गेंद धीमी होकर रुकती है।"
+              "explanation": "Friction motion का विरोध करता है, इसलिए ball slow होकर रुकती है।"
             },
             {
               "id": "l1p3q2",
@@ -415,17 +415,17 @@
               "id": "l1p4q1",
               "type": "subject",
               "lang": "hi",
-              "text": "रस्साकशी में दोनों teams बराबर force से खींचती हैं। रस्सी का क्या होगा?",
+              "text": "Tug of war (रस्साकशी) में दोनों teams बराबर force से pull करती हैं। Rope का क्या होगा?",
               "options": [
-                "रस्सी नहीं हिलेगी",
-                "रस्सी टूट जाएगी",
-                "रस्सी तेज़ी से एक ओर जाएगी"
+                "Rope नहीं हिलेगी",
+                "Rope टूट जाएगी",
+                "Rope तेज़ी से एक side जाएगी"
               ],
               "answer_index": 0,
               "terms": [
                 "force"
               ],
-              "explanation": "बराबर और उलटे forces balanced होते हैं, net force शून्य है, इसलिए रस्सी नहीं हिलती।"
+              "explanation": "बराबर और उलटे forces balanced होते हैं, net force zero है, इसलिए rope नहीं हिलती।"
             },
             {
               "id": "l1p4q2",
@@ -511,17 +511,17 @@
               "id": "l2p1q1",
               "type": "subject",
               "lang": "hi",
-              "text": "चिकनी समतल सतह पर गेंद बहुत दूर तक क्यों लुढ़कती रही?",
+              "text": "Smooth, flat surface पर ball बहुत दूर तक क्यों roll करती रही?",
               "options": [
                 "Friction बहुत कम था",
-                "गेंद बहुत भारी थी",
-                "Slope बहुत तीखा था"
+                "Ball बहुत heavy थी",
+                "Slope बहुत steep था"
               ],
               "answer_index": 0,
               "terms": [
                 "friction"
               ],
-              "explanation": "कम friction का मतलब गति का कम विरोध, इसलिए गेंद दूर तक गई।"
+              "explanation": "कम friction का मतलब motion का कम विरोध, इसलिए ball दूर तक गई।"
             },
             {
               "id": "l2p1q2",
@@ -604,7 +604,7 @@
               "lang": "hi",
               "text": "एक ही speed से चल रहे इनमें से किसे रोकना सबसे कठिन है?",
               "options": [
-                "साइकिल",
+                "Bicycle",
                 "Truck",
                 "Football"
               ],
@@ -696,17 +696,17 @@
               "id": "l2p3q1",
               "type": "subject",
               "lang": "hi",
-              "text": "Bus अचानक रुकने पर यात्री आगे की ओर क्यों गिरते हैं?",
+              "text": "Bus अचानक रुकने पर passengers आगे की ओर क्यों गिरते हैं?",
               "options": [
                 "Inertia (जड़त्व) के कारण",
                 "Friction बढ़ने के कारण",
-                "Bus हल्की होने के कारण"
+                "Bus light होने के कारण"
               ],
               "answer_index": 0,
               "terms": [
                 "inertia"
               ],
-              "explanation": "शरीर चलते रहना चाहता है (inertia of motion), इसलिए आगे की ओर गिरता है।"
+              "explanation": "Body motion में रहना चाहती है (inertia of motion), इसलिए आगे की ओर गिरती है।"
             },
             {
               "id": "l2p3q2",
