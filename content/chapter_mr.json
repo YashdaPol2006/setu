@@ -132,17 +132,17 @@
               "id": "l1p1q1",
               "type": "subject",
               "lang": "mr",
-              "text": "Bat ने चेंडू मारल्यावर काय बदलू शकते?",
+              "text": "Bat ने ball hit केल्यावर काय बदलू शकते?",
               "options": [
-                "फक्त चेंडूचा रंग",
-                "चेंडूची speed आणि direction",
-                "चेंडूचे mass"
+                "फक्त ball चा colour",
+                "Ball ची speed आणि direction",
+                "Ball चे mass"
               ],
               "answer_index": 1,
               "terms": [
                 "force"
               ],
-              "explanation": "Force एखाद्या वस्तूची speed आणि direction बदलू शकते, रंग किंवा mass नाही."
+              "explanation": "Force एखाद्या object ची speed आणि direction बदलू शकते, colour किंवा mass नाही."
             },
             {
               "id": "l1p1q2",
@@ -237,7 +237,7 @@
               "terms": [
                 "force"
               ],
-              "explanation": "Gravity दुरूनच ओढते; push आणि kick ही contact forces आहेत."
+              "explanation": "Gravity दुरूनच pull करते; push आणि kick ही contact forces आहेत."
             },
             {
               "id": "l1p2q2",
@@ -322,17 +322,17 @@
               "id": "l1p3q1",
               "type": "subject",
               "lang": "mr",
-              "text": "घरंगळणारा चेंडू शेवटी का थांबतो?",
+              "text": "Rolling ball शेवटी का थांबतो?",
               "options": [
                 "Friction (घर्षण) मुळे",
-                "चेंडू थकतो म्हणून",
-                "चेंडूचा रंग बदलल्यामुळे"
+                "Ball थकतो म्हणून",
+                "Ball चा colour बदलल्यामुळे"
               ],
               "answer_index": 0,
               "terms": [
                 "friction"
               ],
-              "explanation": "Friction गतीला विरोध करते, म्हणून चेंडू हळू होऊन थांबतो."
+              "explanation": "Friction motion ला विरोध करते, म्हणून ball slow होऊन थांबतो."
             },
             {
               "id": "l1p3q2",
@@ -415,17 +415,17 @@
               "id": "l1p4q1",
               "type": "subject",
               "lang": "mr",
-              "text": "रस्सीखेचमध्ये दोन्ही teams समान force ने ओढतात. दोराचे काय होईल?",
+              "text": "Tug of war (रस्सीखेच) मध्ये दोन्ही teams समान force ने pull करतात. Rope चे काय होईल?",
               "options": [
-                "दोर हलणार नाही",
-                "दोर तुटेल",
-                "दोर वेगाने एका बाजूला जाईल"
+                "Rope हलणार नाही",
+                "Rope तुटेल",
+                "Rope वेगाने एका side ला जाईल"
               ],
               "answer_index": 0,
               "terms": [
                 "force"
               ],
-              "explanation": "समान आणि विरुद्ध forces balanced असतात, net force शून्य, म्हणून दोर हलत नाही."
+              "explanation": "समान आणि विरुद्ध forces balanced असतात, net force zero, म्हणून rope हलत नाही."
             },
             {
               "id": "l1p4q2",
@@ -511,17 +511,17 @@
               "id": "l2p1q1",
               "type": "subject",
               "lang": "mr",
-              "text": "गुळगुळीत सपाट पृष्ठभागावर चेंडू खूप दूर का घरंगळत राहिला?",
+              "text": "Smooth, flat surface वर ball खूप दूर का roll होत राहिला?",
               "options": [
                 "Friction खूप कमी होते",
-                "चेंडू खूप जड होता",
-                "Slope खूप तीव्र होता"
+                "Ball खूप heavy होता",
+                "Slope खूप steep होता"
               ],
               "answer_index": 0,
               "terms": [
                 "friction"
               ],
-              "explanation": "कमी friction म्हणजे गतीला कमी विरोध, म्हणून चेंडू दूर गेला."
+              "explanation": "कमी friction म्हणजे motion ला कमी विरोध, म्हणून ball दूर गेला."
             },
             {
               "id": "l2p1q2",
@@ -604,7 +604,7 @@
               "lang": "mr",
               "text": "एकाच speed ने चालणाऱ्या यापैकी कोणाला थांबवणे सर्वात कठीण?",
               "options": [
-                "सायकल",
+                "Bicycle",
                 "Truck",
                 "Football"
               ],
@@ -696,17 +696,17 @@
               "id": "l2p3q1",
               "type": "subject",
               "lang": "mr",
-              "text": "Bus अचानक थांबल्यावर प्रवासी पुढे का झुकतात?",
+              "text": "Bus अचानक थांबल्यावर passengers पुढे का झुकतात?",
               "options": [
                 "Inertia (जडत्व) मुळे",
                 "Friction वाढल्यामुळे",
-                "Bus हलकी असल्यामुळे"
+                "Bus light असल्यामुळे"
               ],
               "answer_index": 0,
               "terms": [
                 "inertia"
               ],
-              "explanation": "शरीर हलत राहण्याचा प्रयत्न करते (inertia of motion), म्हणून पुढे झुकते."
+              "explanation": "Body motion मध्ये राहण्याचा प्रयत्न करते (inertia of motion), म्हणून पुढे झुकते."
             },
             {
               "id": "l2p3q2",
