@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useScan } from '../../api/queries'
+import { ApiError } from '../../api/real'
 import { Button, LoadingDots, Mascot, Screen } from '../../components'
 import { useOnline } from '../../hooks/useOnline'
 import { feedback } from '../../lib/feedback'
@@ -31,36 +32,66 @@ export function ScanScreen() {
   const imgRef = useRef<HTMLImageElement>(null)
   const [photo, setPhoto] = useState<string | null>(null)
   const [rect, setRect] = useState<CropRect>(FULL)
+  const [file, setFile] = useState<File | null>(null)
+  const [problem, setProblem] = useState<string | null>(null)
 
   useEffect(() => () => void (photo && URL.revokeObjectURL(photo)), [photo])
 
-  const onFile = (f: File | undefined) => {
+  const onFile = (input: HTMLInputElement) => {
+    const f = input.files?.[0]
+    input.value = '' // so picking the same photo again (Retake) still fires onChange
     if (!f) return
     setPhoto(URL.createObjectURL(f))
+    setFile(f)
     setRect(FULL)
+    setProblem(null)
     scan.reset()
   }
 
+  const fail = (msg: string) => {
+    feedback.wrong()
+    setProblem(msg)
+  }
+
   const send = async () => {
-    if (!imgRef.current || !studentId) return
-    const blob = await cropImage(imgRef.current, rect)
+    const img = imgRef.current
+    if (!img || !studentId || !file) return
+    setProblem(null)
+    let blob: Blob = file
+    try {
+      if (!img.complete || img.naturalWidth === 0) await img.decode()
+      blob = await cropImage(img, rect)
+    } catch {
+      // Cropping can fail on some phones (huge photos, odd formats): send the whole photo instead.
+      if (file.size > 8 * 1024 * 1024) return fail(t('scanBadPhoto', lang))
+    }
     scan.mutate(
       { image: blob, studentId, lang },
       {
         onSuccess: (res) => {
+          // The server sends a sample page when it could not read the photo: say so instead of showing the sample.
+          if (res.mock && res.warning && !res.warning.includes('Live scan is off')) return fail(t('scanFailed', lang))
+          if (res.sentences.length === 0) return fail(t('scanFailed', lang))
           feedback.correct()
           setResult(res.sentences, URL.createObjectURL(blob))
           navigate(ROUTES.scanResult)
         },
-        onError: () => feedback.wrong(),
+        onError: (e) => {
+          const status = e instanceof ApiError ? e.status : 0
+          if (status === 429) return fail(t('scanBusy', lang))
+          if (status === 413 || status === 415) return fail(t('scanBadPhoto', lang))
+          if (e instanceof DOMException && (e.name === 'TimeoutError' || e.name === 'AbortError')) return fail(t('scanSlow', lang))
+          if (status === 0) return fail(t('scanSlow', lang))
+          fail(t('scanFailed', lang))
+        },
       },
     )
   }
 
   const inputs = (
     <>
-      <input ref={cameraInput} type="file" accept="image/*" capture="environment" hidden onChange={(e) => onFile(e.target.files?.[0])} />
-      <input ref={galleryInput} type="file" accept="image/*" hidden onChange={(e) => onFile(e.target.files?.[0])} />
+      <input ref={cameraInput} type="file" accept="image/*" capture="environment" hidden onChange={(e) => onFile(e.target)} />
+      <input ref={galleryInput} type="file" accept="image/*" hidden onChange={(e) => onFile(e.target)} />
     </>
   )
 
@@ -90,7 +121,7 @@ export function ScanScreen() {
         <div className="flex flex-col items-center gap-5 pt-6 text-center">
           <Mascot pose="happy" size={130} />
           <p className="text-lg font-bold">Take a photo of any English page from your textbook.</p>
-          <p className="text-base text-muted">SETU turns it into all 6 levels, sentence by sentence. Use the dial to pick yours.</p>
+          <p className="text-base text-muted">SETU turns it into all 6 levels, sentence by sentence. Use − and + to pick yours.</p>
           <Button variant="ghost" onClick={() => galleryInput.current?.click()}>
             Choose from gallery
           </Button>
@@ -117,7 +148,7 @@ export function ScanScreen() {
       {inputs}
       <p className="mb-3 text-base text-muted">Drag the corners around the paragraph you want to read.</p>
       <CropBox src={photo} rect={rect} onChange={setRect} imgRef={imgRef} />
-      {scan.isError && <p className="mt-3 text-center font-bold text-danger">Could not read the page. Try a clearer photo.</p>}
+      {problem && <p role="alert" className="mt-3 text-center font-bold text-danger">{problem}</p>}
     </Screen>
   )
 }

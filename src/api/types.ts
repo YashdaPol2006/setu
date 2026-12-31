@@ -95,7 +95,8 @@ export interface WriteReq { student_id: string; question_id: string; answer: str
 export interface WriteChange { from: string; to: string; reason: string }
 export interface WriteRes { improved: string; changes: WriteChange[]; score: number }
 
-export interface ScanRes { sentences: Sentence[] }
+/** warning + mock are set when the server could not read the page and sent a sample instead. */
+export interface ScanRes { sentences: Sentence[]; warning?: string | null; mock?: boolean }
 
 export interface TermProgress { term_id: string; subject_score: number; english_score: number }
 export interface ProgressRes { independence_pct: number; xp: number; streak: number; terms: TermProgress[] }
