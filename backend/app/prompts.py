@@ -86,5 +86,8 @@ Official glossary (English -> {lang_name}); in L1 and L2 use the {lang_name} for
 L2 to L5 use the English form exactly:
 {glossary}
 
+Never swap two physics terms: each English term keeps its own {lang_name} form from the
+glossary (for example "speed" and "velocity" are different words and must stay different).
+
 For each sentence below, write L1 to L5 (L6 is the sentence itself). Keep the index.
 {sentences}"""

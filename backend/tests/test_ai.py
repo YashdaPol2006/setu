@@ -158,3 +158,26 @@ def test_tag_terms_prefers_longest_and_plurals():
     g = load_chapter(DEFAULT_CHAPTER, "hi").glossary
     tags = ai.tag_terms("Forces act. The net force is zero.", g)
     assert "net_force" in tags
+
+
+def test_scan_keeps_speed_and_velocity_apart(monkeypatch):
+    """Real pages say "speed"; it must be चाल, not वेग (which is velocity)."""
+    english = ["A river is flowing from west to east at a speed of 5 m per min."]
+    seen = {}
+
+    def levels(prompt):
+        seen["p"] = prompt
+        return {"items": [{"index": 0,
+                           "l1": "एक नदी पश्चिमेकडून पूर्वेकडे ५ मी प्रति मिनिट या वेगाने वाहत आहे.",  # वेग = wrong
+                           "l2": "एक नदी पश्चिमेकडून पूर्वेकडे ५ मी प्रति मिनिट या चालीने (speed) वाहत आहे.",
+                           "l3": "एक river west पासून east कडे 5 m per min च्या speed ने वाहत आहे.",
+                           "l4": "A river is flowing from west to east at a speed (चाल) of 5 m per min.",
+                           "l5": "A river flows from west to east at a speed of 5 m per min."}]}
+
+    fake(monkeypatch, {"_ScanRead": {"sentences": english}, "_LevelsLLM": levels})
+    sid = _student()
+    r = c.post("/scan", data={"student_id": sid, "lang": "mr"},
+               files={"image": ("r.jpg", b"river", "image/jpeg")}).json()
+    s = r["sentences"][0]
+    assert "speed -> चाल" in seen["p"] and "speed" in s["terms"] and s["glosses"]["speed"] == "चाल"
+    assert "वेगाने" not in s["levels"]["1"]  # the वेग version failed the lock and was replaced

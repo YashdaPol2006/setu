@@ -32,7 +32,7 @@ export function LevelDot({ level, size = 'md', showLabel, className }: LevelDotP
         transition={{ type: 'spring', stiffness: 500, damping: 15 }}
         className={cn('block rounded-full ring-2 ring-white', LEVEL_BG[level], size === 'md' ? 'size-3.5' : 'size-2.5')}
       />
-      {showLabel && <span className="font-display text-sm font-extrabold text-muted">{LEVEL_INFO[level].short}</span>}
+      {showLabel && <span className="font-body text-sm font-bold tabular-nums text-muted">{LEVEL_INFO[level].short}</span>}
     </span>
   )
 }
