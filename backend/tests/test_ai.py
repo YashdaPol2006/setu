@@ -207,3 +207,32 @@ def test_scan_read_service_down_says_so(monkeypatch):
     r = c.post("/scan", data={"student_id": sid, "lang": "hi"},
                files={"image": ("d.jpg", b"down", "image/jpeg")}).json()
     assert r["mock"] and "did not answer" in r["warning"]
+
+
+def test_scan_rejects_detached_marathi_ending(monkeypatch):
+    """"या चाल ने" is wrong Marathi; "या चालीने" is right. The lock must catch the first."""
+    english = ["A river is flowing from west to east at a speed of 5 m per min."]
+    first = {"index": 0,
+             "l1": "एक नदी पश्चिमेकडून पूर्वेकडे ५ मीटर प्रति मिनिट या चाल ने वाहत आहे.",
+             "l2": "एक नदी पश्चिमेकडून पूर्वेकडे ५ मीटर प्रति मिनिट या चालीने (speed) वाहत आहे.",
+             "l3": "एक river west पासून east कडे 5 m per min च्या speed ने वाहत आहे.",
+             "l4": "A river is flowing from west to east at a speed (चाल) of 5 m per min.",
+             "l5": "A river flows from west to east at a speed of 5 m per min."}
+    fixed = {**first, "l1": "एक नदी पश्चिमेकडून पूर्वेकडे ५ मीटर प्रति मिनिट या चालीने वाहत आहे."}
+    answers = iter([{"items": [first]}, {"items": [fixed]}])
+    calls = fake(monkeypatch, {"_ScanRead": {"sentences": english}, "_LevelsLLM": lambda p: next(answers)})
+    sid = _student()
+    r = c.post("/scan", data={"student_id": sid, "lang": "mr"},
+               files={"image": ("m.jpg", b"endings", "image/jpeg")}).json()
+    lv = r["sentences"][0]["levels"]
+    assert lv["1"] == fixed["l1"] and calls.count("_LevelsLLM") == 2
+    assert lv["3"] == first["l3"]  # English "speed ने" at L3 is code-mixed style, not checked
+
+
+def test_hindi_postpositions_stay_separate():
+    from app.glossary_lock import check_sentence
+    from app.schemas import GlossaryEntry
+    g = {"speed": GlossaryEntry(id="speed", en="speed", hi="चाल", mr="चाल")}
+    assert check_sentence({1: "नदी 5 मीटर प्रति मिनट की चाल से बहती है।"}, ["speed"], g, "hi").ok
+    assert not check_sentence({1: "नदी या चाल ने वाहते."}, ["speed"], g, "mr").ok
+    assert check_sentence({1: "नदी या चालीने वाहते."}, ["speed"], g, "mr").ok
