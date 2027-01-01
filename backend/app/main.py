@@ -9,6 +9,7 @@ fall back to a safe answer.
 from __future__ import annotations
 
 import csv
+import hmac
 import io
 import logging
 import os
@@ -19,7 +20,7 @@ from contextlib import asynccontextmanager
 from datetime import timedelta
 from zoneinfo import ZoneInfo
 
-from fastapi import BackgroundTasks, FastAPI, File, Form, Header, HTTPException, UploadFile
+from fastapi import BackgroundTasks, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
@@ -93,10 +94,25 @@ def _rate_limit(student_id: str) -> None:
     q.append(t)
 
 
-def _teacher_only(key: str | None) -> None:
-    """If TEACHER_KEY is set on the server, the CSV export needs it."""
-    want = os.environ.get("TEACHER_KEY")
-    if want and key != want:
+_teacher_fails: dict[str, deque] = {}
+
+
+def _teacher_only(key: str | None, who: str = "") -> None:
+    """Class data (dashboard, CSV export) needs the teacher key.
+
+    Set TEACHER_KEY on the server; until it is set the default is 2027, the same as the
+    app's default teacher PIN. Wrong keys are limited to 10 a minute per caller, so a
+    short PIN can't be guessed by trying them all.
+    """
+    want = os.environ.get("TEACHER_KEY") or "2027"
+    q = _teacher_fails.setdefault(who, deque())
+    t = time.monotonic()
+    while q and t - q[0] > 60:
+        q.popleft()
+    if len(q) >= 10:
+        raise HTTPException(429, "Too many wrong PINs. Wait a minute.")
+    if not key or not hmac.compare_digest(key, want):
+        q.append(t)
         raise HTTPException(401, "teacher key required")
 
 
@@ -303,6 +319,10 @@ def write(data: WriteIn, bg: BackgroundTasks) -> WriteOut:
     st = _student(data.student_id)
     if len(data.answer) > MAX_ANSWER_CHARS:
         raise HTTPException(413, f"answer longer than {MAX_ANSWER_CHARS} characters")
+    if not data.answer.strip():
+        raise HTTPException(422, "write an answer first")
+    if data.question_id not in ai.EXAM_QUESTIONS:
+        raise HTTPException(404, "unknown question")
     _rate_limit(st.id)
     n = store.writing_attempts.get(st.id, 0)
     store.writing_attempts[st.id] = n + 1
@@ -347,7 +367,8 @@ def progress(student_id: str) -> ProgressOut:
 
 
 @app.get("/dashboard", response_model=DashboardOut)
-def dashboard() -> DashboardOut:
+def dashboard(request: Request, key: str | None = None, x_teacher_key: str | None = Header(None)) -> DashboardOut:
+    _teacher_only(key or x_teacher_key, request.client.host if request.client else "")
     return DashboardOut(
         students=[
             DashboardStudent(
@@ -369,13 +390,13 @@ EXPORT_COLUMNS = [
 
 
 @app.get("/export/answers", response_class=Response)
-def export_answers(key: str | None = None, x_teacher_key: str | None = Header(None)) -> Response:
+def export_answers(request: Request, key: str | None = None, x_teacher_key: str | None = Header(None)) -> Response:
     """CSV for the study analysis: every answer, then every term score.
 
     One long table; filter on the `record` column ("answer" or "term_score").
     Students appear only by their code; names are never exported.
     """
-    _teacher_only(key or x_teacher_key)
+    _teacher_only(key or x_teacher_key, request.client.host if request.client else "")
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=EXPORT_COLUMNS)
     w.writeheader()

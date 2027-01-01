@@ -12,6 +12,7 @@ import { CHAPTER_ID } from '../config'
 import { chapterKey, db, levelsKey } from '../db/dexie'
 import { flushQueue, newClientId, queueAnswers } from '../db/sync'
 import { useAppStore } from '../store/useAppStore'
+import { ApiError } from './real'
 import { api } from './client'
 import type {
   Chapter,
@@ -84,8 +85,13 @@ export function useProgress() {
   })
 }
 
-export function useDashboard() {
-  return useQuery({ queryKey: qk.dashboard, queryFn: () => api.getDashboard(), refetchInterval: 15_000 })
+export function useDashboard(teacherKey: string) {
+  return useQuery({
+    queryKey: qk.dashboard,
+    queryFn: () => api.getDashboard(teacherKey),
+    refetchInterval: 15_000,
+    retry: (n, e) => !(e instanceof ApiError && e.status === 401) && n < 2,
+  })
 }
 
 export function useCreateStudent() {

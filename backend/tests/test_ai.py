@@ -131,6 +131,27 @@ def test_scan_level_failing_lock_falls_back_to_nearest_valid(monkeypatch):
     assert calls.count("_LevelsLLM") == 2  # one regeneration attempt
 
 
+def test_write_rejects_empty_answer_and_unknown_question_without_gemini(monkeypatch):
+    calls = fake(monkeypatch, {"_WriteLLM": WRITE})
+    sid = _student()
+    assert c.post("/write", json={"student_id": sid, "question_id": "w_l1_1", "answer": "   "}).status_code == 422
+    assert c.post("/write", json={"student_id": sid, "question_id": "made_up", "answer": "hello"}).status_code == 404
+    assert calls == []
+
+
+def test_scan_drops_runaway_level_text(monkeypatch):
+    english = ["5.5 Momentum"]
+    loop = {"index": 0, "l1": "संवेग", "l2": "संवेग (momentum)", "l3": "Momentum", "l4": "Momentum (संवेग)",
+            "l5": "Momentum " + "and more words " * 10000}
+    fake(monkeypatch, {"_ScanRead": {"sentences": english}, "_LevelsLLM": {"items": [loop]}})
+    sid = _student()
+    r = c.post("/scan", data={"student_id": sid, "lang": "hi"},
+               files={"image": ("loop.jpg", b"loop", "image/jpeg")}).json()
+    lv = r["sentences"][0]["levels"]
+    assert all(len(t) < 200 for t in lv.values())
+    assert lv["5"] in (english[0], loop["l4"])
+
+
 def test_scan_unreadable_page_returns_sample_with_warning(monkeypatch):
     fake(monkeypatch, {"_ScanRead": {"sentences": []}})
     sid = _student()

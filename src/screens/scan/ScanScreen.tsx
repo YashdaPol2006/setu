@@ -12,6 +12,7 @@ import { feedback } from '../../lib/feedback'
 import { t } from '../../lib/i18n'
 import { cropImage } from '../../lib/image'
 import type { CropRect } from '../../lib/image'
+import type { Lang } from '../../api/types'
 import { ROUTES } from '../../routes'
 import { useAppStore } from '../../store/useAppStore'
 import { useScanStore } from '../../store/useScanStore'
@@ -102,6 +103,7 @@ export function ScanScreen() {
         <div className="flex min-h-[60dvh] flex-col items-center justify-center gap-4">
           <Mascot pose="loading" size={140} />
           <LoadingDots label={t('reading', lang)} />
+          <ScanWait lang={lang} />
         </div>
       </Screen>
     )
@@ -151,5 +153,20 @@ export function ScanScreen() {
       <CropBox src={photo} rect={rect} onChange={setRect} imgRef={imgRef} />
       {problem && <p role="alert" className="mt-3 text-center font-bold text-danger">{problem}</p>}
     </Screen>
+  )
+}
+
+/** Slow scans look like a crash: say how long it can take and count the seconds. */
+function ScanWait({ lang }: { lang: Lang }) {
+  const [secs, setSecs] = useState(0)
+  useEffect(() => {
+    const id = setInterval(() => setSecs((n) => n + 1), 1000)
+    return () => clearInterval(id)
+  }, [])
+  return (
+    <div data-testid="scan-wait" className="max-w-xs text-center">
+      <p className="text-base text-muted">{t('scanWait', lang)}</p>
+      {secs >= 5 && <p className="pt-1 text-sm tabular-nums text-muted">{secs}s</p>}
+    </div>
   )
 }

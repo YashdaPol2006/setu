@@ -4,7 +4,7 @@
  * Screens not needed on first load are lazy-loaded (smaller first download on cheap phones);
  * the service worker still precaches them, so they work offline.
  */
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import type { ComponentType } from 'react'
 import { Navigate, Outlet, Route, Routes } from 'react-router'
 import { Mascot } from './components'
@@ -44,6 +44,11 @@ function PageLoading() {
 }
 
 export default function App() {
+  // screen readers and browser translate go by <html lang>: follow the student's language
+  const language = useAppStore((s) => s.language)
+  useEffect(() => {
+    document.documentElement.lang = language
+  }, [language])
   return (
     <Suspense fallback={<PageLoading />}>
       <Routes>
