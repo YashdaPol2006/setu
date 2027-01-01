@@ -255,7 +255,7 @@ def _scan_fallback(lang: str, reason: str) -> ScanOut:
 
 def scan_page(image: bytes, lang: str, mime: str = "image/jpeg") -> ScanOut:
     digest = hashlib.sha256(image).hexdigest()[:16]
-    key = _key("scan", "v2", digest, lang)  # v2: speed = चाल; old cached scans used वेग
+    key = _key("scan", "v3", digest, lang)  # v3: joined Marathi endings (चालीने); v2 had "चाल ने"
     if (hit := _cache_get(key)) is not None:
         res = ScanOut(**hit)
         _scanned.update({s.id: s for s in res.sentences})

@@ -44,7 +44,21 @@ def _has_english(text: str, term: str) -> bool:
 
 
 def _has_native(text: str, form: str) -> bool:
+    # substring match, so inflected forms pass: Marathi चाल -> चालीने, वेग -> वेगाने, बल -> बलाने
     return bool(form) and form in text
+
+
+# Marathi case endings are written joined to the noun (चालीने, बलाला, वेगामुळे). A locked term
+# followed by a separate ending ("चाल ने") is a grammar error the model makes when told to keep
+# the term "exactly", so such a level fails the lock and is regenerated. Hindi writes its
+# postpositions as separate words (चाल से), so this check is Marathi only.
+_MR_DETACHED = r"(?:ने|ला|ना|चा|ची|चे|च्या|त|मध्ये|मुळे|वर|शी|पेक्षा|साठी|कडे|हून)"  # not ही: "संवेग ही सदिश राशी आहे" is correct
+
+
+def _detached_ending(text: str, form: str, lang: str) -> bool:
+    if lang != "mr" or not form:
+        return False
+    return re.search(re.escape(form) + r"\s+" + _MR_DETACHED + r"(?![\u0900-\u097F])", text) is not None
 
 
 def check_sentence(
@@ -60,6 +74,8 @@ def check_sentence(
                 continue
             if need_native and not _has_native(text, term.native(lang)):
                 res.errors.append(f"L{level}: missing official '{lang}' term for '{term.en}'")
+            elif _detached_ending(text, term.native(lang), lang):
+                res.errors.append(f"L{level}: case ending written apart from '{term.native(lang)}'")
             if need_en and not _has_english(text, term.en):
                 res.errors.append(f"L{level}: missing English term '{term.en}'")
     res.ok = not res.errors
