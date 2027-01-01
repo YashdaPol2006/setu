@@ -37,8 +37,12 @@ import os as _os
 GEMINI_MODELS = [
     m.strip() for m in _os.environ.get("GEMINI_MODELS", "gemini-3.5-flash-lite,gemini-3.6-flash").split(",") if m.strip()
 ]
+# Extra models tried after GEMINI_MODELS (e.g. set on Render when Google is overloaded). Empty by default.
+GEMINI_FALLBACK_MODELS = [m.strip() for m in _os.environ.get("GEMINI_FALLBACK_MODELS", "").split(",") if m.strip()]
 AI_TIMEOUT_S = float(_os.environ.get("AI_TIMEOUT_S", "20"))  # explain / write
-SCAN_TIMEOUT_S = float(_os.environ.get("SCAN_TIMEOUT_S", "40"))  # each scan step
+SCAN_TIMEOUT_S = float(_os.environ.get("SCAN_TIMEOUT_S", "40"))  # writing the 6 levels, per call
+SCAN_READ_TIMEOUT_S = float(_os.environ.get("SCAN_READ_TIMEOUT_S", "25"))  # reading the photo, per call
+SCAN_BUDGET_S = float(_os.environ.get("SCAN_BUDGET_S", "100"))  # whole scan; the app gives up at 150 s
 AI_TEMPERATURE = 0.2
 
 # Abuse / quota protection for the Gemini endpoints, per student

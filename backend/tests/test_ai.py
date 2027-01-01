@@ -22,7 +22,7 @@ def fake(monkeypatch, answers):
     """answers: schema class name -> object or callable(prompt) returning one (or None)."""
     calls = []
 
-    def generate(prompt, schema, *, system, timeout_s, image=None):
+    def generate(prompt, schema, *, system, timeout_s, image=None, **_kw):
         calls.append(schema.__name__)
         a = answers.get(schema.__name__)
         a = a(prompt) if callable(a) else a
@@ -181,3 +181,29 @@ def test_scan_keeps_speed_and_velocity_apart(monkeypatch):
     s = r["sentences"][0]
     assert "speed -> चाल" in seen["p"] and "speed" in s["terms"] and s["glosses"]["speed"] == "चाल"
     assert "वेगाने" not in s["levels"]["1"]  # the वेग version failed the lock and was replaced
+
+
+def test_scan_retries_when_first_read_skips_everything(monkeypatch):
+    """A photographed exercise question once came back empty ("not body text"); a second,
+    plain transcription must rescue it instead of showing 'could not read'."""
+    english = ["A river is flowing from west to east at a speed of 5 m per min."]
+    prompts_seen = []
+
+    def read(prompt):
+        prompts_seen.append(prompt)
+        return {"sentences": [] if len(prompts_seen) == 1 else english}
+
+    calls = fake(monkeypatch, {"_ScanRead": read, "_LevelsLLM": {"items": []}})
+    sid = _student()
+    r = c.post("/scan", data={"student_id": sid, "lang": "mr"},
+               files={"image": ("e.jpg", b"exercise", "image/jpeg")}).json()
+    assert not r["mock"] and r["sentences"][0]["levels"]["6"] == english[0]
+    assert calls.count("_ScanRead") == 2 and "write each sentence out" in prompts_seen[1]
+
+
+def test_scan_read_service_down_says_so(monkeypatch):
+    fake(monkeypatch, {"_ScanRead": None})
+    sid = _student()
+    r = c.post("/scan", data={"student_id": sid, "lang": "hi"},
+               files={"image": ("d.jpg", b"down", "image/jpeg")}).json()
+    assert r["mock"] and "did not answer" in r["warning"]

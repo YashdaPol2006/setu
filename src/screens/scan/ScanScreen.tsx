@@ -70,6 +70,7 @@ export function ScanScreen() {
       {
         onSuccess: (res) => {
           // The server sends a sample page when it could not read the photo: say so instead of showing the sample.
+          if (res.mock && res.warning?.includes('did not answer')) return fail(t('scanServiceDown', lang))
           if (res.mock && res.warning && !res.warning.includes('Live scan is off')) return fail(t('scanFailed', lang))
           if (res.sentences.length === 0) return fail(t('scanFailed', lang))
           feedback.correct()

@@ -15,12 +15,13 @@ import hashlib
 import json
 import logging
 import re
+import time
 from pathlib import Path
 
 from pydantic import BaseModel, Field
 
 from . import llm, persistence, prompts
-from .config import AI_TIMEOUT_S, DEFAULT_CHAPTER, SCAN_TIMEOUT_S
+from .config import AI_TIMEOUT_S, DEFAULT_CHAPTER, SCAN_BUDGET_S, SCAN_READ_TIMEOUT_S, SCAN_TIMEOUT_S
 from .content import IndexedChapter, load_chapter
 from .glossary_lock import check_sentence, nearest_valid_level
 from .schemas import ExplainOut, GlossaryEntry, HelpMode, ScanOut, Sentence, WriteChange, WriteOut
@@ -214,7 +215,7 @@ def tag_terms(text: str, glossary: dict[str, GlossaryEntry]) -> list[str]:
     return [t for t in found if not any(t != o and glossary[t].en in glossary[o].en for o in found)]
 
 
-def _gen_levels(sentences: list[str], glossary_text: str, lang: str) -> dict[int, _Levels]:
+def _gen_levels(sentences: list[str], glossary_text: str, lang: str, deadline: float | None = None) -> dict[int, _Levels]:
     lang_name = prompts.LANG_NAME.get(lang, "Hindi")
     out = llm.generate(
         prompts.SCAN_LEVELS.format(
@@ -226,6 +227,7 @@ def _gen_levels(sentences: list[str], glossary_text: str, lang: str) -> dict[int
         _LevelsLLM,
         system=prompts.SCAN_LEVELS_SYSTEM.format(lang_name=lang_name),
         timeout_s=SCAN_TIMEOUT_S,
+        deadline=deadline,
     )
     return {it.index: it for it in out.items} if out else {}
 
@@ -261,15 +263,36 @@ def scan_page(image: bytes, lang: str, mime: str = "image/jpeg") -> ScanOut:
     if not llm.enabled():
         return _scan_fallback(lang, "Live scan is off on this server, so this is a sample page.")
 
-    read = llm.generate(
-        prompts.SCAN_READ.format(max_sentences=MAX_SCAN_SENTENCES),
-        _ScanRead,
-        system="You transcribe textbook pages accurately. Reply with JSON only.",
-        timeout_s=SCAN_TIMEOUT_S,
-        image=(image, mime),
-    )
-    english = [s.strip() for s in (read.sentences if read else []) if s.strip()][:MAX_SCAN_SENTENCES]
+    deadline = time.monotonic() + SCAN_BUDGET_S
+
+    def read_page(prompt: str) -> list[str] | None:
+        read = llm.generate(
+            prompt.format(max_sentences=MAX_SCAN_SENTENCES),
+            _ScanRead,
+            system="You read textbook photos for students. Reply with JSON only.",
+            timeout_s=SCAN_READ_TIMEOUT_S,
+            image=(image, mime),
+            attempts=1,
+            deadline=deadline,
+        )
+        if read is None:
+            return None
+        return [s.strip() for s in read.sentences if s.strip()][:MAX_SCAN_SENTENCES]
+
+    english = read_page(prompts.SCAN_READ)
     if not english:
+        # Empty list: the model skipped the text (e.g. an exercise). None: an empty/blocked reply
+        # (word-for-word copying of a textbook can trip Gemini's RECITATION filter) or Google was busy.
+        # Either way ask once more with a prompt that restates instead of copying.
+        log.info("scan read %s (%s), trying the restate prompt",
+                 "empty" if english is not None else "failed", llm.last_failure or "-")
+        second = read_page(prompts.SCAN_READ_RESTATE)
+        english = second if second is not None else english
+    if english is None:
+        log.warning("scan read failed twice: %s (see gemini lines above)", llm.last_failure or "unknown")
+        return _scan_fallback(lang, "The reading service did not answer. Please try again in a minute.")
+    if not english:
+        log.info("scan read empty twice")
         return _scan_fallback(lang, "We could not read this page. Try a sharper photo with the text filling the frame.")
 
     ich = load_chapter(DEFAULT_CHAPTER, lang)
@@ -278,7 +301,7 @@ def scan_page(image: bytes, lang: str, mime: str = "image/jpeg") -> ScanOut:
     used = sorted({t for ts in tags for t in ts})
     glossary_text = "\n".join(f"- {glossary[t].en} -> {glossary[t].native(lang)}" for t in used) or "- (none)"
 
-    gen = _gen_levels(english, glossary_text, lang)
+    gen = _gen_levels(english, glossary_text, lang, deadline)
     # glossary lock: regenerate failing sentences once, then fall back to the nearest valid level
     def check(i: int) -> tuple[dict[int, str], set[int]]:
         g = gen.get(i)
@@ -290,7 +313,7 @@ def scan_page(image: bytes, lang: str, mime: str = "image/jpeg") -> ScanOut:
 
     failing = [i for i in range(len(english)) if len(check(i)[1]) < 6]
     if failing:
-        retry = _gen_levels([english[i] for i in failing], glossary_text, lang)
+        retry = _gen_levels([english[i] for i in failing], glossary_text, lang, deadline)
         for j, i in enumerate(failing):
             if j in retry:
                 retry[j].index = i
