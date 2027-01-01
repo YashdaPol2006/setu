@@ -277,7 +277,8 @@ def scan_page(image: bytes, lang: str, mime: str = "image/jpeg") -> ScanOut:
         )
         if read is None:
             return None
-        return [s.strip() for s in read.sentences if s.strip()][:MAX_SCAN_SENTENCES]
+        # a textbook sentence is never 600+ characters; longer means the model looped
+        return [s.strip() for s in read.sentences if s.strip() and len(s.strip()) <= 600][:MAX_SCAN_SENTENCES]
 
     english = read_page(prompts.SCAN_READ)
     if not english:
@@ -308,7 +309,12 @@ def scan_page(image: bytes, lang: str, mime: str = "image/jpeg") -> ScanOut:
         levels = {6: english[i]}
         if g:
             levels.update({1: g.l1, 2: g.l2, 3: g.l3, 4: g.l4, 5: g.l5})
-        valid = {lv for lv, text in levels.items() if text and check_sentence({lv: text}, tags[i], glossary, lang).ok}
+        # a model stuck in a loop can return thousands of repeated words: drop any level far longer than the original
+        limit = 3 * len(english[i]) + 80
+        valid = {
+            lv for lv, text in levels.items()
+            if text and len(text) <= limit and check_sentence({lv: text}, tags[i], glossary, lang).ok
+        }
         return levels, valid
 
     failing = [i for i in range(len(english)) if len(check(i)[1]) < 6]
@@ -332,6 +338,8 @@ def scan_page(image: bytes, lang: str, mime: str = "image/jpeg") -> ScanOut:
         for lv in range(1, 7):
             src = lv if lv in valid else nearest_valid_level(lv, valid)
             final[str(lv)] = levels.get(src, text) if src else text
+            if len(final[str(lv)]) > 3 * len(text) + 80:  # never pass runaway text to the student
+                final[str(lv)] = text
         sentences.append(
             Sentence(
                 id=f"scan_{digest[:8]}_s{i + 1}",

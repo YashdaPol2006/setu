@@ -4,9 +4,11 @@
  * Works on a laptop (wide) and a phone (stacked).
  */
 import { AnimatePresence, motion } from 'framer-motion'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { DashboardStudent, GlossaryTerm } from '../../api/types'
+import { api } from '../../api/client'
 import { useChapter, useDashboard } from '../../api/queries'
+import { ApiError } from '../../api/real'
 import { Button, Card, LoadingDots, Mascot, ProgressBar } from '../../components'
 import { useCountUp } from '../../hooks/useCountUp'
 import { cn } from '../../lib/cn'
@@ -104,36 +106,56 @@ function StudentRow({ s, glossary, open, onToggle }: { s: DashboardStudent; glos
   )
 }
 
-const TEACHER_PIN = import.meta.env.VITE_TEACHER_PIN || '2027'
-const PIN_KEY = 'setu-teacher-ok'
+const KEY_STORE = 'setu-teacher-key'
 
-/** Simple PIN screen so students can't open the class dashboard. Demo-level only — the API itself is still open. */
-function TeacherPin({ onOk }: { onOk: () => void }) {
+const readKey = () => {
+  try {
+    return sessionStorage.getItem(KEY_STORE)
+  } catch {
+    return null
+  }
+}
+const saveKey = (k: string | null) => {
+  try {
+    if (k) sessionStorage.setItem(KEY_STORE, k)
+    else sessionStorage.removeItem(KEY_STORE)
+  } catch {
+    /* private mode */
+  }
+}
+
+/** The PIN is checked by the server: class data is only sent with the right teacher key. */
+function TeacherPin({ onOk }: { onOk: (key: string) => void }) {
   const [pin, setPin] = useState('')
-  const [wrong, setWrong] = useState(false)
-  const submit = () => {
-    if (pin === TEACHER_PIN) {
-      try {
-        sessionStorage.setItem(PIN_KEY, '1')
-      } catch {
-        /* private mode */
-      }
-      onOk()
-    } else {
-      setWrong(true)
+  const [problem, setProblem] = useState<string | null>(null)
+  const [checking, setChecking] = useState(false)
+  const submit = async () => {
+    if (pin.length < 4 || checking) return
+    setChecking(true)
+    try {
+      await api.getDashboard(pin)
+      saveKey(pin)
+      onOk(pin)
+    } catch (e) {
+      const status = e instanceof ApiError ? e.status : 0
+      setProblem(
+        status === 401 ? 'Wrong PIN, try again' : status === 429 ? 'Too many tries. Wait a minute.' : 'Could not reach the server. Try again.',
+      )
       setPin('')
+    } finally {
+      setChecking(false)
     }
   }
   return (
     <div className="mx-auto flex min-h-dvh max-w-sm flex-col items-center justify-center gap-4 px-6 text-center">
-      <Mascot pose={wrong ? 'sad' : 'thinking'} size={110} />
+      <Mascot pose={problem ? 'sad' : 'thinking'} size={110} />
       <h1 className="text-3xl font-bold">Teacher dashboard</h1>
       <p className="text-muted">Enter the teacher PIN</p>
       <input
         value={pin}
         onChange={(e) => {
           setPin(e.target.value.replace(/\D/g, '').slice(0, 6))
-          setWrong(false)
+          setProblem(null)
         }}
         onKeyDown={(e) => e.key === 'Enter' && submit()}
         inputMode="numeric"
@@ -142,27 +164,29 @@ function TeacherPin({ onOk }: { onOk: () => void }) {
         aria-label="Teacher PIN"
         className="min-h-14 w-full rounded-chunky border-2 border-line px-4 text-center text-3xl tracking-[0.5em] outline-none focus:border-info"
       />
-      {wrong && <p className="font-bold text-danger-light">Wrong PIN, try again</p>}
-      <Button fullWidth size="lg" disabled={pin.length < 4} onClick={submit}>
-        Open dashboard
+      {problem && <p role="alert" className="font-bold text-danger-light">{problem}</p>}
+      <Button fullWidth size="lg" disabled={pin.length < 4 || checking} onClick={submit}>
+        {checking ? 'Checking…' : 'Open dashboard'}
       </Button>
     </div>
   )
 }
 
 export function TeacherDashboard() {
-  const [unlocked, setUnlocked] = useState(() => {
-    try {
-      return sessionStorage.getItem(PIN_KEY) === '1'
-    } catch {
-      return false
-    }
-  })
-  return unlocked ? <Dashboard /> : <TeacherPin onOk={() => setUnlocked(true)} />
+  const [key, setKey] = useState(readKey)
+  const lock = () => {
+    saveKey(null)
+    setKey(null)
+  }
+  return key ? <Dashboard teacherKey={key} onLocked={lock} /> : <TeacherPin onOk={setKey} />
 }
 
-function Dashboard() {
-  const { data, isLoading, isError, refetch, dataUpdatedAt, isFetching } = useDashboard()
+function Dashboard({ teacherKey, onLocked }: { teacherKey: string; onLocked: () => void }) {
+  const { data, isLoading, isError, error, refetch, dataUpdatedAt, isFetching } = useDashboard(teacherKey)
+  // PIN changed on the server (or an old session): back to the PIN screen
+  useEffect(() => {
+    if (error instanceof ApiError && error.status === 401) onLocked()
+  }, [error, onLocked])
   const { data: chapter } = useChapter()
   const [open, setOpen] = useState<string | null>(null)
 

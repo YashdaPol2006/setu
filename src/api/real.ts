@@ -40,5 +40,5 @@ export const realApi: Api = {
     return request('/scan', { method: 'POST', body: form, signal: AbortSignal.timeout(150_000) })
   },
   getProgress: (studentId) => request(`/students/${encodeURIComponent(studentId)}/progress`),
-  getDashboard: () => request('/dashboard'),
+  getDashboard: (teacherKey) => request('/dashboard', { headers: { 'X-Teacher-Key': teacherKey } }),
 }

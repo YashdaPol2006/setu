@@ -64,13 +64,13 @@ def test_demo_flow():
     ex = c.post("/explain", json={"student_id": sid, "sentence_id": s0, "lang": "hi"}).json()
     assert ex["explanation"]
     for mode in ("rewrite", "hints", "score"):
-        w = c.post("/write", json={"student_id": sid, "question_id": "w1", "answer": "momentum badalne ki rate",
+        w = c.post("/write", json={"student_id": sid, "question_id": "w_l1_1", "answer": "momentum badalne ki rate",
                                    "help_mode": mode}).json()
         assert isinstance(w["improved"], str) and 0 <= w["score"] <= 10
     s = c.post("/scan", data={"student_id": sid, "lang": "hi"},
                files={"image": ("scan.jpg", b"x", "image/jpeg")}).json()
     assert s["sentences"]
-    assert any(row["id"] == sid for row in c.get("/dashboard").json()["students"])
+    assert any(row["id"] == sid for row in c.get("/dashboard", headers={"X-Teacher-Key": "2027"}).json()["students"])
 
 
 def test_marathi_falls_back_to_hindi_fixture_until_content_exists():
@@ -81,7 +81,7 @@ def test_export_has_codes_not_names():
     st = _student("Sunita")
     c.post("/answers", json={"student_id": st["student_id"], "answers": [
         {"client_id": "x1", "question_id": "l1p1q2", "correct": True, "time_ms": 4200}]})
-    r = c.get("/export/answers")
+    r = c.get("/export/answers", params={"key": "2027"})
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/csv")
     lines = r.text.splitlines()
     assert lines[0].startswith("record,student_code")

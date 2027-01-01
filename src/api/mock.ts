@@ -1,3 +1,4 @@
+import { ApiError } from './real'
 /**
  * Mock API — same signatures as real.ts, runs entirely in the browser.
  * Follows the real learner-model rules so the demo behaves realistically.
@@ -174,8 +175,9 @@ export const mockApi: Api = {
     return { independence_pct: Math.round(avg * 100), xp: state.answered * 10, streak: 1, terms }
   },
 
-  async getDashboard() {
+  async getDashboard(teacherKey: string) {
     await wait()
+    if (teacherKey !== (import.meta.env.VITE_TEACHER_PIN || '2027')) throw new ApiError(401, 'teacher key required')
     const mk = (id: string, name: string, language: Lang, pct: number) => ({
       id,
       name,

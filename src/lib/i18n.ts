@@ -50,6 +50,12 @@ const STRINGS = {
   scanTitle: { hi: 'पेज स्कैन करें', mr: 'पान स्कॅन करा', as: 'পৃষ্ঠা স্কেন কৰক', en: 'Scan a page' },
   openCamera: { hi: 'कैमरा खोलें', mr: 'कॅमेरा उघडा', as: 'কেমেৰা খোলক', en: 'Open camera' },
   useThisPart: { hi: 'यह हिस्सा पढ़ें', mr: 'हा भाग वाचा', as: 'এই অংশ পঢ়ক', en: 'Read this part' },
+  scanWait: {
+    hi: 'इसमें एक मिनट तक लग सकता है। यह पेज खुला रखें।',
+    mr: 'याला एक मिनिटापर्यंत वेळ लागू शकतो. हे पान उघडे ठेवा.',
+    as: 'ইয়াত এক মিনিটলৈ সময় লাগিব পাৰে। এই পৃষ্ঠাটো খুলি ৰাখক।',
+    en: 'This can take up to a minute. Keep this page open.',
+  },
   reading: { hi: 'आपका पेज पढ़ रहे हैं…', mr: 'तुमचे पान वाचत आहोत…', as: 'আপোনাৰ পৃষ্ঠা পঢ়ি আছোঁ…', en: 'Reading your page…' },
   scanFailed: { hi: 'पेज नहीं पढ़ पाए। साफ़ photo लें, text पूरे frame में हो।', mr: 'पान वाचता आले नाही. स्पष्ट photo घ्या, text पूर्ण frame मध्ये असू द्या.', as: 'পৃষ্ঠা পঢ়িব পৰা নগ\'ল। স্পষ্ট photo লওক, text গোটেই frame ত থাকক।', en: 'Could not read the page. Take a clear photo with the text filling the frame.' },
   scanSlow: { hi: 'बहुत समय लग गया। Internet जाँचें और फिर कोशिश करें।', mr: 'खूप वेळ लागला. Internet तपासा आणि पुन्हा प्रयत्न करा.', as: 'বহুত সময় লাগিল। Internet চাওক আৰু আকৌ চেষ্টা কৰক।', en: 'This took too long. Check the internet and try again.' },

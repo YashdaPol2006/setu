@@ -148,7 +148,14 @@ function StreakCalendar({ streak, lastActiveDay }: { streak: number; lastActiveD
               c.today && 'ring-4 ring-info',
             )}
           >
-            {c.active ? <FlameIcon className="size-6" /> : c.day}
+            {c.active ? (
+              <span className="flex flex-col items-center leading-none">
+                <FlameIcon className="size-4" />
+                <span className="text-sm">{c.day}</span>
+              </span>
+            ) : (
+              c.day
+            )}
           </div>
         ))}
       </div>

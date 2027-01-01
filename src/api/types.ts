@@ -115,5 +115,6 @@ export interface Api {
   write(req: WriteReq): Promise<WriteRes>
   scan(image: Blob, studentId: string, lang: Lang): Promise<ScanRes>
   getProgress(studentId: string): Promise<ProgressRes>
-  getDashboard(): Promise<DashboardRes>
+  /** teacherKey = the PIN typed on the teacher screen; the server answers 401 if it is wrong */
+  getDashboard(teacherKey: string): Promise<DashboardRes>
 }
