@@ -66,12 +66,21 @@ Tasks:
 - "score": 0-10 for the ORIGINAL answer as a board examiner would mark its physics and English.
 If the answer is empty or unrelated, return it unchanged, no changes, one hint, and score 0."""
 
-SCAN_READ = """This is a photo of a page from an Indian Class 11 Physics textbook (English).
-Read the main body text in reading order. Skip headings, page numbers, figure labels, captions,
-equations shown on their own line, and exercise numbers.
-Return "sentences": the body text split into complete sentences, each exactly as printed
-(fix only obvious OCR errors). At most {max_sentences} sentences. If the page has no English
-body text, return an empty list."""
+SCAN_READ = """This is a photo of part of an Indian Class 11 Physics textbook page (English).
+Read the English text in reading order. Paragraphs, worked examples, questions, exercises and
+multiple-choice problems ALL count: a student wants to read whatever they photographed.
+Skip only page numbers, running headers, figure labels, and equations shown on their own line.
+Return "sentences": the text split into complete sentences, each exactly as printed
+(fix only obvious OCR errors). At most {max_sentences} sentences. Return an empty list only if
+there is no readable English text at all."""
+
+# Second try when the first read fails or comes back empty. It restates instead of copying word for
+# word (verbatim textbook text can be blocked by Gemini's RECITATION filter) and skips nothing.
+SCAN_READ_RESTATE = """A Class 11 student photographed this English physics text and needs help reading it.
+Go through ALL the English text in the photo in reading order (paragraphs, examples, questions,
+exercises) and write each sentence out in clear English, staying as close to the original as you
+can: keep every number, unit, name and physics term. Return them as "sentences", at most
+{max_sentences}. Return an empty list only if the photo has no English text."""
 
 SCAN_LEVELS_SYSTEM = (
     "You rewrite English physics textbook sentences into graded {lang_name} versions for "

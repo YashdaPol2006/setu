@@ -36,8 +36,8 @@ export const realApi: Api = {
     form.append('image', image, 'scan.jpg')
     form.append('student_id', studentId)
     form.append('lang', lang)
-    // reading a page + writing 6 levels can take a while on the free server; give up after 2 minutes
-    return request('/scan', { method: 'POST', body: form, signal: AbortSignal.timeout(120_000) })
+    // reading a page + writing 6 levels can take a while on the free server; give up after 150 s (the server stops itself at about 100 s)
+    return request('/scan', { method: 'POST', body: form, signal: AbortSignal.timeout(150_000) })
   },
   getProgress: (studentId) => request(`/students/${encodeURIComponent(studentId)}/progress`),
   getDashboard: () => request('/dashboard'),
